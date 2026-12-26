@@ -1,0 +1,5537 @@
+{
+  "source": "https://github.com/alibaba-edu/qwen-bailian-usagetraces-anon",
+  "revision": "5f7439c51ec248a0c585f7d90a41a6f57773b912",
+  "block_tokens": 16,
+  "linear_proxy": 2048,
+  "sample": [
+    {
+      "file": "qwen_traceA_blksz_16.jsonl",
+      "rows": 2500,
+      "sha256_sample": "ab23bb9657be54991b30f727aa78d1fab0aa8cc797d39e7383dfd5e31fe2d937",
+      "last_relative_s": 708.545
+    },
+    {
+      "file": "qwen_traceB_blksz_16.jsonl",
+      "rows": 2500,
+      "sha256_sample": "cb9fd298cf91fa3bd3b57ecc3f889a3888ad530beeb41b88452e95d8abc59c03",
+      "last_relative_s": 96.501
+    },
+    {
+      "file": "qwen_coder_blksz_16.jsonl",
+      "rows": 2500,
+      "sha256_sample": "affc6c76d3e5ec7df80661518dc32fd46db5d9a143ea0966c045947f65fe414f",
+      "last_relative_s": 559.079
+    }
+  ],
+  "window_requests": 100,
+  "hysteresis": 0.02,
+  "capacity_units": "full 16-token input blocks",
+  "assumptions": "sequential online requests; prompt-only; completed instantly; no decode/batching, no latency claims",
+  "cases": {
+    "qwen_traceA_blksz_16.jsonl": {
+      "1024": {
+        "lru": {
+          "token_hit_pct": 14.440929586735665,
+          "compute_saved_pct": 7.05607462370671,
+          "compute_proxy": 21332481327.0,
+          "p95_cold_tokens": 7424,
+          "long_request_p95_cold_tokens": 11605,
+          "long_cutoff_tokens": 2061,
+          "mean_cold_tokens": 1614.91,
+          "requests": 2500,
+          "evictions": 249591,
+          "admissions": 250615
+        },
+        "two_hit": {
+          "token_hit_pct": 16.404521670062024,
+          "compute_saved_pct": 8.044759538416923,
+          "compute_proxy": 21105558455.0,
+          "p95_cold_tokens": 7424,
+          "long_request_p95_cold_tokens": 11605,
+          "long_cutoff_tokens": 2061,
+          "mean_cold_tokens": 1577.8476,
+          "requests": 2500,
+          "evictions": 77808,
+          "admissions": 78832
+        },
+        "depth": {
+          "token_hit_pct": 14.691168052889154,
+          "compute_saved_pct": 7.194078512300528,
+          "compute_proxy": 21300806687.0,
+          "p95_cold_tokens": 7424,
+          "long_request_p95_cold_tokens": 11605,
+          "long_cutoff_tokens": 2061,
+          "mean_cold_tokens": 1610.1868,
+          "requests": 2500,
+          "evictions": 248853,
+          "admissions": 249877
+        },
+        "depth_two_hit": {
+          "token_hit_pct": 15.680254239568999,
+          "compute_saved_pct": 7.782504711938188,
+          "compute_proxy": 21165751159.0,
+          "p95_cold_tokens": 7424,
+          "long_request_p95_cold_tokens": 11605,
+          "long_cutoff_tokens": 2061,
+          "mean_cold_tokens": 1591.518,
+          "requests": 2500,
+          "evictions": 79944,
+          "admissions": 80968
+        },
+        "adaptive": {
+          "token_hit_pct": 15.449682211134892,
+          "compute_saved_pct": 7.587671313272937,
+          "compute_proxy": 21210469303.0,
+          "p95_cold_tokens": 7424,
+          "long_request_p95_cold_tokens": 11605,
+          "long_cutoff_tokens": 2061,
+          "mean_cold_tokens": 1595.87,
+          "requests": 2500,
+          "evictions": 102705,
+          "admissions": 103729,
+          "switches": [
+            {
+              "request_index": 300,
+              "from": "lru",
+              "to": "depth_two_hit"
+            }
+          ],
+          "selection_history": [
+            {
+              "after_request": 99,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 819264547.0,
+                "two_hit": 819988643.0,
+                "depth": 821271883.0,
+                "depth_two_hit": 819988643.0
+              }
+            },
+            {
+              "after_request": 199,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 656387315.0,
+                "two_hit": 643629811.0,
+                "depth": 656353643.0,
+                "depth_two_hit": 643629811.0
+              }
+            },
+            {
+              "after_request": 299,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 632658181.0,
+                "two_hit": 619348261.0,
+                "depth": 630647381.0,
+                "depth_two_hit": 588149461.0
+              }
+            },
+            {
+              "after_request": 399,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 648637000.0,
+                "two_hit": 630617024.0,
+                "depth": 644308888.0,
+                "depth_two_hit": 642337376.0
+              }
+            },
+            {
+              "after_request": 499,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 531024047.0,
+                "two_hit": 505090359.0,
+                "depth": 525334711.0,
+                "depth_two_hit": 507488823.0
+              }
+            },
+            {
+              "after_request": 599,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 649065728.0,
+                "two_hit": 634231224.0,
+                "depth": 646370320.0,
+                "depth_two_hit": 642478680.0
+              }
+            },
+            {
+              "after_request": 699,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 458895056.0,
+                "two_hit": 441490880.0,
+                "depth": 449293184.0,
+                "depth_two_hit": 438474984.0
+              }
+            },
+            {
+              "after_request": 799,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 1085414564.0,
+                "two_hit": 1069273812.0,
+                "depth": 1088004788.0,
+                "depth_two_hit": 1076167996.0
+              }
+            },
+            {
+              "after_request": 899,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 985624023.0,
+                "two_hit": 975880847.0,
+                "depth": 985650287.0,
+                "depth_two_hit": 986289919.0
+              }
+            },
+            {
+              "after_request": 999,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 633919638.0,
+                "two_hit": 627088974.0,
+                "depth": 633383574.0,
+                "depth_two_hit": 632123542.0
+              }
+            },
+            {
+              "after_request": 1099,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 1320972792.0,
+                "two_hit": 1308226008.0,
+                "depth": 1324961296.0,
+                "depth_two_hit": 1313923936.0
+              }
+            },
+            {
+              "after_request": 1199,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 780829460.0,
+                "two_hit": 777561532.0,
+                "depth": 780034932.0,
+                "depth_two_hit": 779828124.0
+              }
+            },
+            {
+              "after_request": 1299,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 1058715205.0,
+                "two_hit": 1053785877.0,
+                "depth": 1067169293.0,
+                "depth_two_hit": 1063335877.0
+              }
+            },
+            {
+              "after_request": 1399,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 942683528.0,
+                "two_hit": 931486776.0,
+                "depth": 940875664.0,
+                "depth_two_hit": 932625952.0
+              }
+            },
+            {
+              "after_request": 1499,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 774083315.0,
+                "two_hit": 771424675.0,
+                "depth": 776023459.0,
+                "depth_two_hit": 781669667.0
+              }
+            },
+            {
+              "after_request": 1599,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 958390314.0,
+                "two_hit": 952968210.0,
+                "depth": 965896402.0,
+                "depth_two_hit": 950931650.0
+              }
+            },
+            {
+              "after_request": 1699,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 1029505900.0,
+                "two_hit": 1022577284.0,
+                "depth": 1025380708.0,
+                "depth_two_hit": 1032682364.0
+              }
+            },
+            {
+              "after_request": 1799,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 1214050259.0,
+                "two_hit": 1206166067.0,
+                "depth": 1209549483.0,
+                "depth_two_hit": 1208807675.0
+              }
+            },
+            {
+              "after_request": 1899,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 1117406825.0,
+                "two_hit": 1106939553.0,
+                "depth": 1110887889.0,
+                "depth_two_hit": 1112525025.0
+              }
+            },
+            {
+              "after_request": 1999,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 743989328.0,
+                "two_hit": 742480520.0,
+                "depth": 742812120.0,
+                "depth_two_hit": 746975680.0
+              }
+            },
+            {
+              "after_request": 2099,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 839755581.0,
+                "two_hit": 834046293.0,
+                "depth": 834835869.0,
+                "depth_two_hit": 834817933.0
+              }
+            },
+            {
+              "after_request": 2199,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 1002576618.0,
+                "two_hit": 999295906.0,
+                "depth": 1008027090.0,
+                "depth_two_hit": 1002275378.0
+              }
+            },
+            {
+              "after_request": 2299,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 824665267.0,
+                "two_hit": 817553819.0,
+                "depth": 814338515.0,
+                "depth_two_hit": 814303307.0
+              }
+            },
+            {
+              "after_request": 2399,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 817566919.0,
+                "two_hit": 809951807.0,
+                "depth": 816468671.0,
+                "depth_two_hit": 812638111.0
+              }
+            }
+          ]
+        }
+      },
+      "4096": {
+        "lru": {
+          "token_hit_pct": 17.147777385249622,
+          "compute_saved_pct": 8.438499673013222,
+          "compute_proxy": 21015187255.0,
+          "p95_cold_tokens": 7420,
+          "long_request_p95_cold_tokens": 11605,
+          "long_cutoff_tokens": 2061,
+          "mean_cold_tokens": 1563.8188,
+          "requests": 2500,
+          "evictions": 239101,
+          "admissions": 243197
+        },
+        "two_hit": {
+          "token_hit_pct": 19.147311578890708,
+          "compute_saved_pct": 9.598502675602417,
+          "compute_proxy": 20748943471.0,
+          "p95_cold_tokens": 7420,
+          "long_request_p95_cold_tokens": 11605,
+          "long_cutoff_tokens": 2061,
+          "mean_cold_tokens": 1526.078,
+          "requests": 2500,
+          "evictions": 66647,
+          "admissions": 70743
+        },
+        "depth": {
+          "token_hit_pct": 17.676058591573653,
+          "compute_saved_pct": 9.39599234814703,
+          "compute_proxy": 20795423623.0,
+          "p95_cold_tokens": 7385,
+          "long_request_p95_cold_tokens": 11499,
+          "long_cutoff_tokens": 2061,
+          "mean_cold_tokens": 1553.8476,
+          "requests": 2500,
+          "evictions": 237543,
+          "admissions": 241639
+        },
+        "depth_two_hit": {
+          "token_hit_pct": 19.46909518916125,
+          "compute_saved_pct": 10.59823388258061,
+          "compute_proxy": 20519485255.0,
+          "p95_cold_tokens": 7333,
+          "long_request_p95_cold_tokens": 11483,
+          "long_cutoff_tokens": 2061,
+          "mean_cold_tokens": 1520.0044,
+          "requests": 2500,
+          "evictions": 65698,
+          "admissions": 69794
+        },
+        "adaptive": {
+          "token_hit_pct": 19.02965202908683,
+          "compute_saved_pct": 9.693031154902732,
+          "compute_proxy": 20727247303.0,
+          "p95_cold_tokens": 7385,
+          "long_request_p95_cold_tokens": 11605,
+          "long_cutoff_tokens": 2061,
+          "mean_cold_tokens": 1528.2988,
+          "requests": 2500,
+          "evictions": 89097,
+          "admissions": 93193,
+          "switches": [
+            {
+              "request_index": 300,
+              "from": "lru",
+              "to": "two_hit"
+            },
+            {
+              "request_index": 1200,
+              "from": "two_hit",
+              "to": "depth_two_hit"
+            }
+          ],
+          "selection_history": [
+            {
+              "after_request": 99,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 816060395.0,
+                "two_hit": 819988643.0,
+                "depth": 818036363.0,
+                "depth_two_hit": 819988643.0
+              }
+            },
+            {
+              "after_request": 199,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 643703555.0,
+                "two_hit": 643629811.0,
+                "depth": 650344483.0,
+                "depth_two_hit": 643629811.0
+              }
+            },
+            {
+              "after_request": 299,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 615935941.0,
+                "two_hit": 575278837.0,
+                "depth": 591684453.0,
+                "depth_two_hit": 575278837.0
+              }
+            },
+            {
+              "after_request": 399,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 628484656.0,
+                "two_hit": 612369392.0,
+                "depth": 642260048.0,
+                "depth_two_hit": 612369392.0
+              }
+            },
+            {
+              "after_request": 499,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 516094687.0,
+                "two_hit": 502941999.0,
+                "depth": 508187951.0,
+                "depth_two_hit": 502941999.0
+              }
+            },
+            {
+              "after_request": 599,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 617576504.0,
+                "two_hit": 606256424.0,
+                "depth": 621559088.0,
+                "depth_two_hit": 608921536.0
+              }
+            },
+            {
+              "after_request": 699,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 435716584.0,
+                "two_hit": 416274192.0,
+                "depth": 433387728.0,
+                "depth_two_hit": 417977304.0
+              }
+            },
+            {
+              "after_request": 799,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 1068099420.0,
+                "two_hit": 1052515620.0,
+                "depth": 1066358212.0,
+                "depth_two_hit": 1053925788.0
+              }
+            },
+            {
+              "after_request": 899,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 974093071.0,
+                "two_hit": 966404247.0,
+                "depth": 974006999.0,
+                "depth_two_hit": 966596159.0
+              }
+            },
+            {
+              "after_request": 999,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 616208070.0,
+                "two_hit": 615718662.0,
+                "depth": 624755398.0,
+                "depth_two_hit": 617476710.0
+              }
+            },
+            {
+              "after_request": 1099,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 1304378264.0,
+                "two_hit": 1283099392.0,
+                "depth": 1301184184.0,
+                "depth_two_hit": 1290665928.0
+              }
+            },
+            {
+              "after_request": 1199,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 776619364.0,
+                "two_hit": 765214444.0,
+                "depth": 716477708.0,
+                "depth_two_hit": 708085468.0
+              }
+            },
+            {
+              "after_request": 1299,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 1054607301.0,
+                "two_hit": 1035784093.0,
+                "depth": 914875285.0,
+                "depth_two_hit": 907095277.0
+              }
+            },
+            {
+              "after_request": 1399,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 930780056.0,
+                "two_hit": 923224880.0,
+                "depth": 930809640.0,
+                "depth_two_hit": 855346000.0
+              }
+            },
+            {
+              "after_request": 1499,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 767712147.0,
+                "two_hit": 758065643.0,
+                "depth": 766889915.0,
+                "depth_two_hit": 759796963.0
+              }
+            },
+            {
+              "after_request": 1599,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 951654146.0,
+                "two_hit": 941833402.0,
+                "depth": 948310554.0,
+                "depth_two_hit": 943607082.0
+              }
+            },
+            {
+              "after_request": 1699,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 1013793780.0,
+                "two_hit": 1006286508.0,
+                "depth": 1010797916.0,
+                "depth_two_hit": 1005952740.0
+              }
+            },
+            {
+              "after_request": 1799,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 1205382019.0,
+                "two_hit": 1202295659.0,
+                "depth": 1207286699.0,
+                "depth_two_hit": 1201280115.0
+              }
+            },
+            {
+              "after_request": 1899,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 1108235081.0,
+                "two_hit": 1100394577.0,
+                "depth": 1107762481.0,
+                "depth_two_hit": 1078623473.0
+              }
+            },
+            {
+              "after_request": 1999,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 736612720.0,
+                "two_hit": 727229504.0,
+                "depth": 734145096.0,
+                "depth_two_hit": 730728960.0
+              }
+            },
+            {
+              "after_request": 2099,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 827956405.0,
+                "two_hit": 818255005.0,
+                "depth": 826546309.0,
+                "depth_two_hit": 825050301.0
+              }
+            },
+            {
+              "after_request": 2199,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 994767042.0,
+                "two_hit": 994676010.0,
+                "depth": 996293018.0,
+                "depth_two_hit": 994879578.0
+              }
+            },
+            {
+              "after_request": 2299,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 813902963.0,
+                "two_hit": 808204835.0,
+                "depth": 810475643.0,
+                "depth_two_hit": 809768923.0
+              }
+            },
+            {
+              "after_request": 2399,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 801071143.0,
+                "two_hit": 786516471.0,
+                "depth": 803734751.0,
+                "depth_two_hit": 802435895.0
+              }
+            }
+          ]
+        }
+      },
+      "16384": {
+        "lru": {
+          "token_hit_pct": 22.982945087194583,
+          "compute_saved_pct": 12.714796970182752,
+          "compute_proxy": 20033691887.0,
+          "p95_cold_tokens": 7347,
+          "long_request_p95_cold_tokens": 11605,
+          "long_cutoff_tokens": 2061,
+          "mean_cold_tokens": 1453.6812,
+          "requests": 2500,
+          "evictions": 209604,
+          "admissions": 225988
+        },
+        "two_hit": {
+          "token_hit_pct": 24.714947912549626,
+          "compute_saved_pct": 15.020684670726148,
+          "compute_proxy": 19504444751.0,
+          "p95_cold_tokens": 7225,
+          "long_request_p95_cold_tokens": 11483,
+          "long_cutoff_tokens": 2061,
+          "mean_cold_tokens": 1420.99,
+          "requests": 2500,
+          "evictions": 37939,
+          "admissions": 54323
+        },
+        "depth": {
+          "token_hit_pct": 22.770683190430244,
+          "compute_saved_pct": 13.540943200969425,
+          "compute_proxy": 19844074879.0,
+          "p95_cold_tokens": 7307,
+          "long_request_p95_cold_tokens": 11483,
+          "long_cutoff_tokens": 2061,
+          "mean_cold_tokens": 1457.6876,
+          "requests": 2500,
+          "evictions": 210230,
+          "admissions": 226614
+        },
+        "depth_two_hit": {
+          "token_hit_pct": 25.089288382242646,
+          "compute_saved_pct": 15.763905319789195,
+          "compute_proxy": 19333860815.0,
+          "p95_cold_tokens": 7168,
+          "long_request_p95_cold_tokens": 11204,
+          "long_cutoff_tokens": 2061,
+          "mean_cold_tokens": 1413.9244,
+          "requests": 2500,
+          "evictions": 36835,
+          "admissions": 53219
+        },
+        "adaptive": {
+          "token_hit_pct": 25.64944278073257,
+          "compute_saved_pct": 15.626020427408294,
+          "compute_proxy": 19365508143.0,
+          "p95_cold_tokens": 7225,
+          "long_request_p95_cold_tokens": 11483,
+          "long_cutoff_tokens": 2061,
+          "mean_cold_tokens": 1403.3516,
+          "requests": 2500,
+          "evictions": 109549,
+          "admissions": 125933,
+          "switches": [
+            {
+              "request_index": 900,
+              "from": "lru",
+              "to": "two_hit"
+            },
+            {
+              "request_index": 1000,
+              "from": "two_hit",
+              "to": "lru"
+            },
+            {
+              "request_index": 1200,
+              "from": "lru",
+              "to": "two_hit"
+            },
+            {
+              "request_index": 1800,
+              "from": "two_hit",
+              "to": "depth_two_hit"
+            }
+          ],
+          "selection_history": [
+            {
+              "after_request": 99,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 815139867.0,
+                "two_hit": 819988643.0,
+                "depth": 815139867.0,
+                "depth_two_hit": 819988643.0
+              }
+            },
+            {
+              "after_request": 199,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 586861723.0,
+                "two_hit": 643629811.0,
+                "depth": 586861723.0,
+                "depth_two_hit": 643629811.0
+              }
+            },
+            {
+              "after_request": 299,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 492375757.0,
+                "two_hit": 575278837.0,
+                "depth": 505718093.0,
+                "depth_two_hit": 575278837.0
+              }
+            },
+            {
+              "after_request": 399,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 560263520.0,
+                "two_hit": 612369392.0,
+                "depth": 570883616.0,
+                "depth_two_hit": 612369392.0
+              }
+            },
+            {
+              "after_request": 499,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 490256471.0,
+                "two_hit": 502941999.0,
+                "depth": 493382927.0,
+                "depth_two_hit": 502941999.0
+              }
+            },
+            {
+              "after_request": 599,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 527987256.0,
+                "two_hit": 578115216.0,
+                "depth": 539222912.0,
+                "depth_two_hit": 578115216.0
+              }
+            },
+            {
+              "after_request": 699,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 388298152.0,
+                "two_hit": 401482952.0,
+                "depth": 396008968.0,
+                "depth_two_hit": 401482952.0
+              }
+            },
+            {
+              "after_request": 799,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 1022041204.0,
+                "two_hit": 1047307332.0,
+                "depth": 1041138564.0,
+                "depth_two_hit": 1047307332.0
+              }
+            },
+            {
+              "after_request": 899,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 965869487.0,
+                "two_hit": 886224671.0,
+                "depth": 966049367.0,
+                "depth_two_hit": 886224671.0
+              }
+            },
+            {
+              "after_request": 999,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 548682814.0,
+                "two_hit": 568211750.0,
+                "depth": 555779830.0,
+                "depth_two_hit": 568211750.0
+              }
+            },
+            {
+              "after_request": 1099,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 1212632864.0,
+                "two_hit": 1204522760.0,
+                "depth": 1205033264.0,
+                "depth_two_hit": 1204522760.0
+              }
+            },
+            {
+              "after_request": 1199,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 696023172.0,
+                "two_hit": 601061972.0,
+                "depth": 696916788.0,
+                "depth_two_hit": 601374236.0
+              }
+            },
+            {
+              "after_request": 1299,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 1030065053.0,
+                "two_hit": 835358573.0,
+                "depth": 863984813.0,
+                "depth_two_hit": 835358573.0
+              }
+            },
+            {
+              "after_request": 1399,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 919926104.0,
+                "two_hit": 845508280.0,
+                "depth": 853580256.0,
+                "depth_two_hit": 845900944.0
+              }
+            },
+            {
+              "after_request": 1499,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 753368723.0,
+                "two_hit": 704711275.0,
+                "depth": 755703411.0,
+                "depth_two_hit": 708084835.0
+              }
+            },
+            {
+              "after_request": 1599,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 930101394.0,
+                "two_hit": 927804394.0,
+                "depth": 940522154.0,
+                "depth_two_hit": 927950602.0
+              }
+            },
+            {
+              "after_request": 1699,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 973011076.0,
+                "two_hit": 949084484.0,
+                "depth": 962531100.0,
+                "depth_two_hit": 949138124.0
+              }
+            },
+            {
+              "after_request": 1799,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 1187330747.0,
+                "two_hit": 1152031235.0,
+                "depth": 1180320435.0,
+                "depth_two_hit": 1080437755.0
+              }
+            },
+            {
+              "after_request": 1899,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 1094975449.0,
+                "two_hit": 1000136625.0,
+                "depth": 1017587457.0,
+                "depth_two_hit": 1000259145.0
+              }
+            },
+            {
+              "after_request": 1999,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 711084064.0,
+                "two_hit": 690618992.0,
+                "depth": 724706656.0,
+                "depth_two_hit": 690727176.0
+              }
+            },
+            {
+              "after_request": 2099,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 816720749.0,
+                "two_hit": 816226645.0,
+                "depth": 817044141.0,
+                "depth_two_hit": 816327917.0
+              }
+            },
+            {
+              "after_request": 2199,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 986643874.0,
+                "two_hit": 974865434.0,
+                "depth": 990485514.0,
+                "depth_two_hit": 974909858.0
+              }
+            },
+            {
+              "after_request": 2299,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 799386843.0,
+                "two_hit": 762550579.0,
+                "depth": 807028259.0,
+                "depth_two_hit": 654163627.0
+              }
+            },
+            {
+              "after_request": 2399,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 764241831.0,
+                "two_hit": 752169407.0,
+                "depth": 780082815.0,
+                "depth_two_hit": 755549111.0
+              }
+            }
+          ]
+        }
+      }
+    },
+    "qwen_traceB_blksz_16.jsonl": {
+      "1024": {
+        "lru": {
+          "token_hit_pct": 33.83182577077912,
+          "compute_saved_pct": 27.467731672089425,
+          "compute_proxy": 4599072323.0,
+          "p95_cold_tokens": 1720,
+          "long_request_p95_cold_tokens": 3900,
+          "long_cutoff_tokens": 1197,
+          "mean_cold_tokens": 556.2724,
+          "requests": 2500,
+          "evictions": 84535,
+          "admissions": 85559
+        },
+        "two_hit": {
+          "token_hit_pct": 37.91378274256008,
+          "compute_saved_pct": 30.89680454897077,
+          "compute_proxy": 4381644211.0,
+          "p95_cold_tokens": 1688,
+          "long_request_p95_cold_tokens": 3900,
+          "long_cutoff_tokens": 1197,
+          "mean_cold_tokens": 521.9556,
+          "requests": 2500,
+          "evictions": 19689,
+          "admissions": 20713
+        },
+        "depth": {
+          "token_hit_pct": 35.140457630997595,
+          "compute_saved_pct": 28.634272556811556,
+          "compute_proxy": 4525105163.0,
+          "p95_cold_tokens": 1697,
+          "long_request_p95_cold_tokens": 3900,
+          "long_cutoff_tokens": 1197,
+          "mean_cold_tokens": 545.2708,
+          "requests": 2500,
+          "evictions": 82816,
+          "admissions": 83840
+        },
+        "depth_two_hit": {
+          "token_hit_pct": 37.303240129473856,
+          "compute_saved_pct": 30.419100000903544,
+          "compute_proxy": 4411934147.0,
+          "p95_cold_tokens": 1690,
+          "long_request_p95_cold_tokens": 3900,
+          "long_cutoff_tokens": 1197,
+          "mean_cold_tokens": 527.0884,
+          "requests": 2500,
+          "evictions": 20491,
+          "admissions": 21515
+        },
+        "adaptive": {
+          "token_hit_pct": 37.87495771354836,
+          "compute_saved_pct": 30.870508632279858,
+          "compute_proxy": 4383311563.0,
+          "p95_cold_tokens": 1690,
+          "long_request_p95_cold_tokens": 3900,
+          "long_cutoff_tokens": 1197,
+          "mean_cold_tokens": 522.282,
+          "requests": 2500,
+          "evictions": 26756,
+          "admissions": 27780,
+          "switches": [
+            {
+              "request_index": 200,
+              "from": "lru",
+              "to": "two_hit"
+            },
+            {
+              "request_index": 2300,
+              "from": "two_hit",
+              "to": "depth_two_hit"
+            }
+          ],
+          "selection_history": [
+            {
+              "after_request": 99,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 248542994.0,
+                "two_hit": 256475930.0,
+                "depth": 248886114.0,
+                "depth_two_hit": 256475930.0
+              }
+            },
+            {
+              "after_request": 199,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 177452633.0,
+                "two_hit": 164638537.0,
+                "depth": 177344361.0,
+                "depth_two_hit": 164638537.0
+              }
+            },
+            {
+              "after_request": 299,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 130104113.0,
+                "two_hit": 128475641.0,
+                "depth": 135058161.0,
+                "depth_two_hit": 128475641.0
+              }
+            },
+            {
+              "after_request": 399,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 138731998.0,
+                "two_hit": 126674702.0,
+                "depth": 137374366.0,
+                "depth_two_hit": 126773670.0
+              }
+            },
+            {
+              "after_request": 499,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 202751093.0,
+                "two_hit": 188948917.0,
+                "depth": 202790349.0,
+                "depth_two_hit": 188981821.0
+              }
+            },
+            {
+              "after_request": 599,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 169677473.0,
+                "two_hit": 164061769.0,
+                "depth": 163286433.0,
+                "depth_two_hit": 161338577.0
+              }
+            },
+            {
+              "after_request": 699,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 176876905.0,
+                "two_hit": 168299865.0,
+                "depth": 176068521.0,
+                "depth_two_hit": 169554809.0
+              }
+            },
+            {
+              "after_request": 799,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 197306090.0,
+                "two_hit": 192058018.0,
+                "depth": 194771866.0,
+                "depth_two_hit": 191002066.0
+              }
+            },
+            {
+              "after_request": 899,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 164986516.0,
+                "two_hit": 157053476.0,
+                "depth": 162651436.0,
+                "depth_two_hit": 157120308.0
+              }
+            },
+            {
+              "after_request": 999,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 191883868.0,
+                "two_hit": 182777876.0,
+                "depth": 186404164.0,
+                "depth_two_hit": 183932812.0
+              }
+            },
+            {
+              "after_request": 1099,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 210136549.0,
+                "two_hit": 190883109.0,
+                "depth": 201881917.0,
+                "depth_two_hit": 192680941.0
+              }
+            },
+            {
+              "after_request": 1199,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 161832699.0,
+                "two_hit": 160419123.0,
+                "depth": 163743387.0,
+                "depth_two_hit": 161445083.0
+              }
+            },
+            {
+              "after_request": 1299,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 204110906.0,
+                "two_hit": 196688178.0,
+                "depth": 200966786.0,
+                "depth_two_hit": 200002210.0
+              }
+            },
+            {
+              "after_request": 1399,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 152957566.0,
+                "two_hit": 145101230.0,
+                "depth": 160894598.0,
+                "depth_two_hit": 159376246.0
+              }
+            },
+            {
+              "after_request": 1499,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 161404310.0,
+                "two_hit": 144443846.0,
+                "depth": 145682766.0,
+                "depth_two_hit": 142212326.0
+              }
+            },
+            {
+              "after_request": 1599,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 153718840.0,
+                "two_hit": 136482720.0,
+                "depth": 138171920.0,
+                "depth_two_hit": 134087192.0
+              }
+            },
+            {
+              "after_request": 1699,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 300099767.0,
+                "two_hit": 295899383.0,
+                "depth": 308005967.0,
+                "depth_two_hit": 300950495.0
+              }
+            },
+            {
+              "after_request": 1799,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 131869559.0,
+                "two_hit": 122851519.0,
+                "depth": 125412831.0,
+                "depth_two_hit": 125309767.0
+              }
+            },
+            {
+              "after_request": 1899,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 291325044.0,
+                "two_hit": 281899548.0,
+                "depth": 285141620.0,
+                "depth_two_hit": 283429516.0
+              }
+            },
+            {
+              "after_request": 1999,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 126726156.0,
+                "two_hit": 122010244.0,
+                "depth": 129725308.0,
+                "depth_two_hit": 129216780.0
+              }
+            },
+            {
+              "after_request": 2099,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 146471212.0,
+                "two_hit": 143709028.0,
+                "depth": 149169396.0,
+                "depth_two_hit": 148970180.0
+              }
+            },
+            {
+              "after_request": 2199,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 103395158.0,
+                "two_hit": 91577422.0,
+                "depth": 92879742.0,
+                "depth_two_hit": 92879742.0
+              }
+            },
+            {
+              "after_request": 2299,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 130997099.0,
+                "two_hit": 118628067.0,
+                "depth": 115060307.0,
+                "depth_two_hit": 115025867.0
+              }
+            },
+            {
+              "after_request": 2399,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 107936835.0,
+                "two_hit": 97015267.0,
+                "depth": 99322731.0,
+                "depth_two_hit": 97184003.0
+              }
+            }
+          ]
+        }
+      },
+      "4096": {
+        "lru": {
+          "token_hit_pct": 40.18695012744221,
+          "compute_saved_pct": 32.68673942090554,
+          "compute_proxy": 4268149347.0,
+          "p95_cold_tokens": 1675,
+          "long_request_p95_cold_tokens": 3900,
+          "long_cutoff_tokens": 1197,
+          "mean_cold_tokens": 502.8452,
+          "requests": 2500,
+          "evictions": 73255,
+          "admissions": 77351
+        },
+        "two_hit": {
+          "token_hit_pct": 46.44386999895801,
+          "compute_saved_pct": 39.51081450146123,
+          "compute_proxy": 3835453451.0,
+          "p95_cold_tokens": 1514,
+          "long_request_p95_cold_tokens": 3531,
+          "long_cutoff_tokens": 1197,
+          "mean_cold_tokens": 450.2436,
+          "requests": 2500,
+          "evictions": 5412,
+          "admissions": 9508
+        },
+        "depth": {
+          "token_hit_pct": 41.97594656229585,
+          "compute_saved_pct": 34.936008956787745,
+          "compute_proxy": 4125529331.0,
+          "p95_cold_tokens": 1635,
+          "long_request_p95_cold_tokens": 3839,
+          "long_cutoff_tokens": 1197,
+          "mean_cold_tokens": 487.8052,
+          "requests": 2500,
+          "evictions": 70905,
+          "admissions": 75001
+        },
+        "depth_two_hit": {
+          "token_hit_pct": 46.47508227718311,
+          "compute_saved_pct": 39.541941915442514,
+          "compute_proxy": 3833479747.0,
+          "p95_cold_tokens": 1514,
+          "long_request_p95_cold_tokens": 3531,
+          "long_cutoff_tokens": 1197,
+          "mean_cold_tokens": 449.9812,
+          "requests": 2500,
+          "evictions": 5371,
+          "admissions": 9467
+        },
+        "adaptive": {
+          "token_hit_pct": 46.507817105565536,
+          "compute_saved_pct": 39.569516676248305,
+          "compute_proxy": 3831731307.0,
+          "p95_cold_tokens": 1497,
+          "long_request_p95_cold_tokens": 3531,
+          "long_cutoff_tokens": 1197,
+          "mean_cold_tokens": 449.706,
+          "requests": 2500,
+          "evictions": 20279,
+          "admissions": 24375,
+          "switches": [
+            {
+              "request_index": 500,
+              "from": "lru",
+              "to": "two_hit"
+            },
+            {
+              "request_index": 2000,
+              "from": "two_hit",
+              "to": "depth_two_hit"
+            }
+          ],
+          "selection_history": [
+            {
+              "after_request": 99,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 243594306.0,
+                "two_hit": 256475930.0,
+                "depth": 243594306.0,
+                "depth_two_hit": 256475930.0
+              }
+            },
+            {
+              "after_request": 199,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 157757113.0,
+                "two_hit": 164638537.0,
+                "depth": 157790017.0,
+                "depth_two_hit": 164638537.0
+              }
+            },
+            {
+              "after_request": 299,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 114484041.0,
+                "two_hit": 128475641.0,
+                "depth": 117361785.0,
+                "depth_two_hit": 128475641.0
+              }
+            },
+            {
+              "after_request": 399,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 124078934.0,
+                "two_hit": 125862102.0,
+                "depth": 125322222.0,
+                "depth_two_hit": 125862102.0
+              }
+            },
+            {
+              "after_request": 499,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 192552277.0,
+                "two_hit": 183596453.0,
+                "depth": 185729661.0,
+                "depth_two_hit": 183596453.0
+              }
+            },
+            {
+              "after_request": 599,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 151690689.0,
+                "two_hit": 144011425.0,
+                "depth": 151611313.0,
+                "depth_two_hit": 144011425.0
+              }
+            },
+            {
+              "after_request": 699,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 164486401.0,
+                "two_hit": 142661889.0,
+                "depth": 160843761.0,
+                "depth_two_hit": 142661889.0
+              }
+            },
+            {
+              "after_request": 799,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 190708850.0,
+                "two_hit": 176169202.0,
+                "depth": 184134458.0,
+                "depth_two_hit": 176169202.0
+              }
+            },
+            {
+              "after_request": 899,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 156846836.0,
+                "two_hit": 140348076.0,
+                "depth": 156713684.0,
+                "depth_two_hit": 140348076.0
+              }
+            },
+            {
+              "after_request": 999,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 182673532.0,
+                "two_hit": 164796052.0,
+                "depth": 182332972.0,
+                "depth_two_hit": 164796052.0
+              }
+            },
+            {
+              "after_request": 1099,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 197199421.0,
+                "two_hit": 160338541.0,
+                "depth": 194243053.0,
+                "depth_two_hit": 160338541.0
+              }
+            },
+            {
+              "after_request": 1199,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 155123171.0,
+                "two_hit": 136885739.0,
+                "depth": 145644419.0,
+                "depth_two_hit": 136885739.0
+              }
+            },
+            {
+              "after_request": 1299,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 192294082.0,
+                "two_hit": 174859434.0,
+                "depth": 186226962.0,
+                "depth_two_hit": 174859434.0
+              }
+            },
+            {
+              "after_request": 1399,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 134511182.0,
+                "two_hit": 111705894.0,
+                "depth": 134290462.0,
+                "depth_two_hit": 111705894.0
+              }
+            },
+            {
+              "after_request": 1499,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 140916542.0,
+                "two_hit": 124073470.0,
+                "depth": 137314342.0,
+                "depth_two_hit": 124073470.0
+              }
+            },
+            {
+              "after_request": 1599,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 134324552.0,
+                "two_hit": 123373704.0,
+                "depth": 127706664.0,
+                "depth_two_hit": 123373704.0
+              }
+            },
+            {
+              "after_request": 1699,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 285575559.0,
+                "two_hit": 193048375.0,
+                "depth": 284147783.0,
+                "depth_two_hit": 193048375.0
+              }
+            },
+            {
+              "after_request": 1799,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 115282487.0,
+                "two_hit": 115878455.0,
+                "depth": 116127343.0,
+                "depth_two_hit": 115346495.0
+              }
+            },
+            {
+              "after_request": 1899,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 268758772.0,
+                "two_hit": 178539900.0,
+                "depth": 199065668.0,
+                "depth_two_hit": 178304196.0
+              }
+            },
+            {
+              "after_request": 1999,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 117996100.0,
+                "two_hit": 93813388.0,
+                "depth": 111119212.0,
+                "depth_two_hit": 90972164.0
+              }
+            },
+            {
+              "after_request": 2099,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 140934076.0,
+                "two_hit": 133381764.0,
+                "depth": 135151772.0,
+                "depth_two_hit": 133998868.0
+              }
+            },
+            {
+              "after_request": 2199,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 87733038.0,
+                "two_hit": 79156662.0,
+                "depth": 83694382.0,
+                "depth_two_hit": 79189566.0
+              }
+            },
+            {
+              "after_request": 2299,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 113845435.0,
+                "two_hit": 103886147.0,
+                "depth": 110492051.0,
+                "depth_two_hit": 103886147.0
+              }
+            },
+            {
+              "after_request": 2399,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 93693867.0,
+                "two_hit": 87365835.0,
+                "depth": 91915699.0,
+                "depth_two_hit": 87365835.0
+              }
+            }
+          ]
+        }
+      },
+      "16384": {
+        "lru": {
+          "token_hit_pct": 49.58260714827783,
+          "compute_saved_pct": 42.407273659693644,
+          "compute_proxy": 3651796915.0,
+          "p95_cold_tokens": 1389,
+          "long_request_p95_cold_tokens": 3531,
+          "long_cutoff_tokens": 1197,
+          "mean_cold_tokens": 423.8564,
+          "requests": 2500,
+          "evictions": 48625,
+          "admissions": 65009
+        },
+        "two_hit": {
+          "token_hit_pct": 48.05472806540495,
+          "compute_saved_pct": 40.93010789836068,
+          "compute_proxy": 3745459947.0,
+          "p95_cold_tokens": 1455,
+          "long_request_p95_cold_tokens": 3531,
+          "long_cutoff_tokens": 1197,
+          "mean_cold_tokens": 436.7012,
+          "requests": 2500,
+          "evictions": 0,
+          "admissions": 7392
+        },
+        "depth": {
+          "token_hit_pct": 49.69146948452637,
+          "compute_saved_pct": 42.541044463464516,
+          "compute_proxy": 3643314875.0,
+          "p95_cold_tokens": 1386,
+          "long_request_p95_cold_tokens": 3531,
+          "long_cutoff_tokens": 1197,
+          "mean_cold_tokens": 422.9412,
+          "requests": 2500,
+          "evictions": 48482,
+          "admissions": 64866
+        },
+        "depth_two_hit": {
+          "token_hit_pct": 48.05472806540495,
+          "compute_saved_pct": 40.93010789836068,
+          "compute_proxy": 3745459947.0,
+          "p95_cold_tokens": 1455,
+          "long_request_p95_cold_tokens": 3531,
+          "long_cutoff_tokens": 1197,
+          "mean_cold_tokens": 436.7012,
+          "requests": 2500,
+          "evictions": 0,
+          "admissions": 7392
+        },
+        "adaptive": {
+          "token_hit_pct": 49.69223075960503,
+          "compute_saved_pct": 42.49703095390025,
+          "compute_proxy": 3646105651.0,
+          "p95_cold_tokens": 1386,
+          "long_request_p95_cold_tokens": 3531,
+          "long_cutoff_tokens": 1197,
+          "mean_cold_tokens": 422.9348,
+          "requests": 2500,
+          "evictions": 39783,
+          "admissions": 56167,
+          "switches": [
+            {
+              "request_index": 1800,
+              "from": "lru",
+              "to": "depth"
+            },
+            {
+              "request_index": 2100,
+              "from": "depth",
+              "to": "two_hit"
+            }
+          ],
+          "selection_history": [
+            {
+              "after_request": 99,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 243594306.0,
+                "two_hit": 256475930.0,
+                "depth": 243594306.0,
+                "depth_two_hit": 256475930.0
+              }
+            },
+            {
+              "after_request": 199,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 154945745.0,
+                "two_hit": 164638537.0,
+                "depth": 154945745.0,
+                "depth_two_hit": 164638537.0
+              }
+            },
+            {
+              "after_request": 299,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 96087681.0,
+                "two_hit": 128475641.0,
+                "depth": 96087681.0,
+                "depth_two_hit": 128475641.0
+              }
+            },
+            {
+              "after_request": 399,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 115378630.0,
+                "two_hit": 125862102.0,
+                "depth": 115378630.0,
+                "depth_two_hit": 125862102.0
+              }
+            },
+            {
+              "after_request": 499,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 170502269.0,
+                "two_hit": 183596453.0,
+                "depth": 170502269.0,
+                "depth_two_hit": 183596453.0
+              }
+            },
+            {
+              "after_request": 599,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 127096601.0,
+                "two_hit": 144011425.0,
+                "depth": 127096601.0,
+                "depth_two_hit": 144011425.0
+              }
+            },
+            {
+              "after_request": 699,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 130310177.0,
+                "two_hit": 142661889.0,
+                "depth": 130310177.0,
+                "depth_two_hit": 142661889.0
+              }
+            },
+            {
+              "after_request": 799,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 175139314.0,
+                "two_hit": 176169202.0,
+                "depth": 175436338.0,
+                "depth_two_hit": 176169202.0
+              }
+            },
+            {
+              "after_request": 899,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 137741060.0,
+                "two_hit": 140348076.0,
+                "depth": 137741060.0,
+                "depth_two_hit": 140348076.0
+              }
+            },
+            {
+              "after_request": 999,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 166083852.0,
+                "two_hit": 164796052.0,
+                "depth": 166083852.0,
+                "depth_two_hit": 164796052.0
+              }
+            },
+            {
+              "after_request": 1099,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 159421733.0,
+                "two_hit": 160338541.0,
+                "depth": 160133573.0,
+                "depth_two_hit": 160338541.0
+              }
+            },
+            {
+              "after_request": 1199,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 134523627.0,
+                "two_hit": 136885739.0,
+                "depth": 134523627.0,
+                "depth_two_hit": 136885739.0
+              }
+            },
+            {
+              "after_request": 1299,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 178143066.0,
+                "two_hit": 174859434.0,
+                "depth": 178143066.0,
+                "depth_two_hit": 174859434.0
+              }
+            },
+            {
+              "after_request": 1399,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 110305574.0,
+                "two_hit": 111705894.0,
+                "depth": 110305574.0,
+                "depth_two_hit": 111705894.0
+              }
+            },
+            {
+              "after_request": 1499,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 124097038.0,
+                "two_hit": 124003310.0,
+                "depth": 124097038.0,
+                "depth_two_hit": 124003310.0
+              }
+            },
+            {
+              "after_request": 1599,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 122217216.0,
+                "two_hit": 122001104.0,
+                "depth": 122217216.0,
+                "depth_two_hit": 122001104.0
+              }
+            },
+            {
+              "after_request": 1699,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 171216631.0,
+                "two_hit": 191734551.0,
+                "depth": 172005287.0,
+                "depth_two_hit": 191734551.0
+              }
+            },
+            {
+              "after_request": 1799,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 104826383.0,
+                "two_hit": 99295847.0,
+                "depth": 95402159.0,
+                "depth_two_hit": 99295847.0
+              }
+            },
+            {
+              "after_request": 1899,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 163299716.0,
+                "two_hit": 163779892.0,
+                "depth": 161697332.0,
+                "depth_two_hit": 163779892.0
+              }
+            },
+            {
+              "after_request": 1999,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 86770308.0,
+                "two_hit": 86352796.0,
+                "depth": 86770308.0,
+                "depth_two_hit": 86352796.0
+              }
+            },
+            {
+              "after_request": 2099,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 132114532.0,
+                "two_hit": 112655164.0,
+                "depth": 131929532.0,
+                "depth_two_hit": 112655164.0
+              }
+            },
+            {
+              "after_request": 2199,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 70938934.0,
+                "two_hit": 71100638.0,
+                "depth": 70938934.0,
+                "depth_two_hit": 71100638.0
+              }
+            },
+            {
+              "after_request": 2299,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 101776531.0,
+                "two_hit": 90847123.0,
+                "depth": 101723403.0,
+                "depth_two_hit": 90847123.0
+              }
+            },
+            {
+              "after_request": 2399,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 85473099.0,
+                "two_hit": 85115115.0,
+                "depth": 85473099.0,
+                "depth_two_hit": 85115115.0
+              }
+            }
+          ]
+        }
+      }
+    },
+    "qwen_coder_blksz_16.jsonl": {
+      "1024": {
+        "lru": {
+          "token_hit_pct": 4.387797345030736,
+          "compute_saved_pct": 3.0928478030957107,
+          "compute_proxy": 89675757391.0,
+          "p95_cold_tokens": 12936,
+          "long_request_p95_cold_tokens": 13782,
+          "long_cutoff_tokens": 9624,
+          "mean_cold_tokens": 5295.4,
+          "requests": 2500,
+          "evictions": 825064,
+          "admissions": 826088
+        },
+        "two_hit": {
+          "token_hit_pct": 8.745087763746968,
+          "compute_saved_pct": 6.669153594810551,
+          "compute_proxy": 86366322295.0,
+          "p95_cold_tokens": 12654,
+          "long_request_p95_cold_tokens": 13734,
+          "long_cutoff_tokens": 9624,
+          "mean_cold_tokens": 5054.0752,
+          "requests": 2500,
+          "evictions": 373009,
+          "admissions": 374033
+        },
+        "depth": {
+          "token_hit_pct": 8.453769728751247,
+          "compute_saved_pct": 6.023088457505388,
+          "compute_proxy": 86964176831.0,
+          "p95_cold_tokens": 12474,
+          "long_request_p95_cold_tokens": 13734,
+          "long_cutoff_tokens": 9624,
+          "mean_cold_tokens": 5070.2096,
+          "requests": 2500,
+          "evictions": 789878,
+          "admissions": 790902
+        },
+        "depth_two_hit": {
+          "token_hit_pct": 11.715121930926657,
+          "compute_saved_pct": 9.357511579349953,
+          "compute_proxy": 83878574663.0,
+          "p95_cold_tokens": 12241,
+          "long_request_p95_cold_tokens": 13734,
+          "long_cutoff_tokens": 9624,
+          "mean_cold_tokens": 4889.5824,
+          "requests": 2500,
+          "evictions": 347307,
+          "admissions": 348331
+        },
+        "adaptive": {
+          "token_hit_pct": 11.528960346484727,
+          "compute_saved_pct": 9.227686066253494,
+          "compute_proxy": 83998712351.0,
+          "p95_cold_tokens": 12247,
+          "long_request_p95_cold_tokens": 13734,
+          "long_cutoff_tokens": 9624,
+          "mean_cold_tokens": 4899.8928,
+          "requests": 2500,
+          "evictions": 370986,
+          "admissions": 372010,
+          "switches": [
+            {
+              "request_index": 100,
+              "from": "lru",
+              "to": "depth_two_hit"
+            }
+          ],
+          "selection_history": [
+            {
+              "after_request": 99,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 2919045584.0,
+                "two_hit": 2832720728.0,
+                "depth": 2921108352.0,
+                "depth_two_hit": 2825896584.0
+              }
+            },
+            {
+              "after_request": 199,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3347994431.0,
+                "two_hit": 3288241175.0,
+                "depth": 3357610983.0,
+                "depth_two_hit": 3252481399.0
+              }
+            },
+            {
+              "after_request": 299,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 4143788691.0,
+                "two_hit": 4094851707.0,
+                "depth": 4051539387.0,
+                "depth_two_hit": 3913637115.0
+              }
+            },
+            {
+              "after_request": 399,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3583081610.0,
+                "two_hit": 3361765234.0,
+                "depth": 3397421050.0,
+                "depth_two_hit": 3348266114.0
+              }
+            },
+            {
+              "after_request": 499,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3488543774.0,
+                "two_hit": 3316720590.0,
+                "depth": 3383336862.0,
+                "depth_two_hit": 3254000798.0
+              }
+            },
+            {
+              "after_request": 599,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3325091144.0,
+                "two_hit": 3278007056.0,
+                "depth": 3223711472.0,
+                "depth_two_hit": 3162544120.0
+              }
+            },
+            {
+              "after_request": 699,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3032685906.0,
+                "two_hit": 3014400890.0,
+                "depth": 3023755658.0,
+                "depth_two_hit": 3001153290.0
+              }
+            },
+            {
+              "after_request": 799,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3903629786.0,
+                "two_hit": 3769491914.0,
+                "depth": 3825600266.0,
+                "depth_two_hit": 3620155162.0
+              }
+            },
+            {
+              "after_request": 899,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 2928394678.0,
+                "two_hit": 2643158862.0,
+                "depth": 2720642438.0,
+                "depth_two_hit": 2550944022.0
+              }
+            },
+            {
+              "after_request": 999,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3730586172.0,
+                "two_hit": 3553812988.0,
+                "depth": 3632586796.0,
+                "depth_two_hit": 3412168652.0
+              }
+            },
+            {
+              "after_request": 1099,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3615711042.0,
+                "two_hit": 3513935498.0,
+                "depth": 3498230610.0,
+                "depth_two_hit": 3437855978.0
+              }
+            },
+            {
+              "after_request": 1199,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3985674860.0,
+                "two_hit": 3835377092.0,
+                "depth": 3858665388.0,
+                "depth_two_hit": 3720391188.0
+              }
+            },
+            {
+              "after_request": 1299,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 4344345976.0,
+                "two_hit": 3835065912.0,
+                "depth": 4157022952.0,
+                "depth_two_hit": 3737532816.0
+              }
+            },
+            {
+              "after_request": 1399,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 4431977925.0,
+                "two_hit": 4334454525.0,
+                "depth": 4331240573.0,
+                "depth_two_hit": 4177187285.0
+              }
+            },
+            {
+              "after_request": 1499,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 2948044120.0,
+                "two_hit": 2791049152.0,
+                "depth": 2818550336.0,
+                "depth_two_hit": 2654718552.0
+              }
+            },
+            {
+              "after_request": 1599,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3805622496.0,
+                "two_hit": 3677274592.0,
+                "depth": 3686319840.0,
+                "depth_two_hit": 3513766992.0
+              }
+            },
+            {
+              "after_request": 1699,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 2900735454.0,
+                "two_hit": 2800798918.0,
+                "depth": 2804425726.0,
+                "depth_two_hit": 2716044846.0
+              }
+            },
+            {
+              "after_request": 1799,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 4019685556.0,
+                "two_hit": 3983686300.0,
+                "depth": 3951100548.0,
+                "depth_two_hit": 3872864868.0
+              }
+            },
+            {
+              "after_request": 1899,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3664195641.0,
+                "two_hit": 3531601081.0,
+                "depth": 3462904033.0,
+                "depth_two_hit": 3404983505.0
+              }
+            },
+            {
+              "after_request": 1999,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 2949611465.0,
+                "two_hit": 2933300201.0,
+                "depth": 2897897201.0,
+                "depth_two_hit": 2875132169.0
+              }
+            },
+            {
+              "after_request": 2099,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3109878437.0,
+                "two_hit": 3002010221.0,
+                "depth": 2948476501.0,
+                "depth_two_hit": 2910890869.0
+              }
+            },
+            {
+              "after_request": 2199,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3350765137.0,
+                "two_hit": 3348274857.0,
+                "depth": 3288296209.0,
+                "depth_two_hit": 3201311825.0
+              }
+            },
+            {
+              "after_request": 2299,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 5155543639.0,
+                "two_hit": 4967739215.0,
+                "depth": 4964598967.0,
+                "depth_two_hit": 4708953455.0
+              }
+            },
+            {
+              "after_request": 2399,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3910231644.0,
+                "two_hit": 3796894724.0,
+                "depth": 3818294812.0,
+                "depth_two_hit": 3779068532.0
+              }
+            }
+          ]
+        }
+      },
+      "4096": {
+        "lru": {
+          "token_hit_pct": 16.61298583941281,
+          "compute_saved_pct": 15.835271487627278,
+          "compute_proxy": 77884197439.0,
+          "p95_cold_tokens": 12365,
+          "long_request_p95_cold_tokens": 13734,
+          "long_cutoff_tokens": 9624,
+          "mean_cold_tokens": 4618.3184,
+          "requests": 2500,
+          "evictions": 716328,
+          "admissions": 720424
+        },
+        "two_hit": {
+          "token_hit_pct": 24.249886393477528,
+          "compute_saved_pct": 24.631439060540583,
+          "compute_proxy": 69744416511.0,
+          "p95_cold_tokens": 11873,
+          "long_request_p95_cold_tokens": 13724,
+          "long_cutoff_tokens": 9624,
+          "mean_cold_tokens": 4195.3552,
+          "requests": 2500,
+          "evictions": 235762,
+          "admissions": 239858
+        },
+        "depth": {
+          "token_hit_pct": 25.76749042108514,
+          "compute_saved_pct": 27.735191828737406,
+          "compute_proxy": 66872271639.0,
+          "p95_cold_tokens": 11828,
+          "long_request_p95_cold_tokens": 13724,
+          "long_cutoff_tokens": 9624,
+          "mean_cold_tokens": 4111.304,
+          "requests": 2500,
+          "evictions": 637107,
+          "admissions": 641203
+        },
+        "depth_two_hit": {
+          "token_hit_pct": 26.738512018891182,
+          "compute_saved_pct": 28.642927802277306,
+          "compute_proxy": 66032272639.0,
+          "p95_cold_tokens": 11791,
+          "long_request_p95_cold_tokens": 13724,
+          "long_cutoff_tokens": 9624,
+          "mean_cold_tokens": 4057.5248,
+          "requests": 2500,
+          "evictions": 214226,
+          "admissions": 218322
+        },
+        "adaptive": {
+          "token_hit_pct": 25.61819137260657,
+          "compute_saved_pct": 27.075565315970664,
+          "compute_proxy": 67482675575.0,
+          "p95_cold_tokens": 11801,
+          "long_request_p95_cold_tokens": 13724,
+          "long_cutoff_tokens": 9624,
+          "mean_cold_tokens": 4119.5728,
+          "requests": 2500,
+          "evictions": 396154,
+          "admissions": 400250,
+          "switches": [
+            {
+              "request_index": 100,
+              "from": "lru",
+              "to": "depth"
+            },
+            {
+              "request_index": 200,
+              "from": "depth",
+              "to": "two_hit"
+            },
+            {
+              "request_index": 300,
+              "from": "two_hit",
+              "to": "depth_two_hit"
+            },
+            {
+              "request_index": 500,
+              "from": "depth_two_hit",
+              "to": "two_hit"
+            },
+            {
+              "request_index": 600,
+              "from": "two_hit",
+              "to": "depth"
+            },
+            {
+              "request_index": 800,
+              "from": "depth",
+              "to": "depth_two_hit"
+            },
+            {
+              "request_index": 1800,
+              "from": "depth_two_hit",
+              "to": "two_hit"
+            },
+            {
+              "request_index": 1900,
+              "from": "two_hit",
+              "to": "depth"
+            }
+          ],
+          "selection_history": [
+            {
+              "after_request": 99,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 2721451080.0,
+                "two_hit": 2588055696.0,
+                "depth": 2380950184.0,
+                "depth_two_hit": 2588055696.0
+              }
+            },
+            {
+              "after_request": 199,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 3281335831.0,
+                "two_hit": 2645909167.0,
+                "depth": 2806263631.0,
+                "depth_two_hit": 2645909167.0
+              }
+            },
+            {
+              "after_request": 299,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3841637859.0,
+                "two_hit": 3202506619.0,
+                "depth": 2979922475.0,
+                "depth_two_hit": 2897002307.0
+              }
+            },
+            {
+              "after_request": 399,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3020230546.0,
+                "two_hit": 2501371778.0,
+                "depth": 2694846042.0,
+                "depth_two_hit": 2537724554.0
+              }
+            },
+            {
+              "after_request": 499,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 3126714054.0,
+                "two_hit": 2722316670.0,
+                "depth": 2921259198.0,
+                "depth_two_hit": 2888475502.0
+              }
+            },
+            {
+              "after_request": 599,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 3237120448.0,
+                "two_hit": 3017258048.0,
+                "depth": 2827748672.0,
+                "depth_two_hit": 2835990048.0
+              }
+            },
+            {
+              "after_request": 699,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 3001006514.0,
+                "two_hit": 2915551458.0,
+                "depth": 2733362618.0,
+                "depth_two_hit": 2720282610.0
+              }
+            },
+            {
+              "after_request": 799,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3550826018.0,
+                "two_hit": 3016357706.0,
+                "depth": 2846268970.0,
+                "depth_two_hit": 2784081690.0
+              }
+            },
+            {
+              "after_request": 899,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 2444720574.0,
+                "two_hit": 2180861782.0,
+                "depth": 2076260582.0,
+                "depth_two_hit": 2081481878.0
+              }
+            },
+            {
+              "after_request": 999,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3302285652.0,
+                "two_hit": 2889489884.0,
+                "depth": 2808091340.0,
+                "depth_two_hit": 2810194188.0
+              }
+            },
+            {
+              "after_request": 1099,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3146365066.0,
+                "two_hit": 2945538906.0,
+                "depth": 2352690714.0,
+                "depth_two_hit": 2333751106.0
+              }
+            },
+            {
+              "after_request": 1199,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3372660236.0,
+                "two_hit": 2918236636.0,
+                "depth": 2831163852.0,
+                "depth_two_hit": 2687130252.0
+              }
+            },
+            {
+              "after_request": 1299,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 2562078752.0,
+                "two_hit": 2157192896.0,
+                "depth": 2011782720.0,
+                "depth_two_hit": 1901688568.0
+              }
+            },
+            {
+              "after_request": 1399,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 2823671197.0,
+                "two_hit": 2494008045.0,
+                "depth": 2473115677.0,
+                "depth_two_hit": 2395387125.0
+              }
+            },
+            {
+              "after_request": 1499,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 2391094496.0,
+                "two_hit": 1916773904.0,
+                "depth": 1864804288.0,
+                "depth_two_hit": 1840065608.0
+              }
+            },
+            {
+              "after_request": 1599,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3078003744.0,
+                "two_hit": 3035279720.0,
+                "depth": 2852381360.0,
+                "depth_two_hit": 2823752344.0
+              }
+            },
+            {
+              "after_request": 1699,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 2725129246.0,
+                "two_hit": 2514540022.0,
+                "depth": 2448819654.0,
+                "depth_two_hit": 2419157838.0
+              }
+            },
+            {
+              "after_request": 1799,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 3805325052.0,
+                "two_hit": 3361602252.0,
+                "depth": 3492298228.0,
+                "depth_two_hit": 3494786764.0
+              }
+            },
+            {
+              "after_request": 1899,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 3089794185.0,
+                "two_hit": 2983042609.0,
+                "depth": 2657892537.0,
+                "depth_two_hit": 2661204521.0
+              }
+            },
+            {
+              "after_request": 1999,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 2821409353.0,
+                "two_hit": 2610210705.0,
+                "depth": 2286513537.0,
+                "depth_two_hit": 2290040673.0
+              }
+            },
+            {
+              "after_request": 2099,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 2627524605.0,
+                "two_hit": 2450130269.0,
+                "depth": 2230802245.0,
+                "depth_two_hit": 2224245605.0
+              }
+            },
+            {
+              "after_request": 2199,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 3190802625.0,
+                "two_hit": 2936450857.0,
+                "depth": 2798105857.0,
+                "depth_two_hit": 2796239761.0
+              }
+            },
+            {
+              "after_request": 2299,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 4303970183.0,
+                "two_hit": 3788513711.0,
+                "depth": 3759217655.0,
+                "depth_two_hit": 3721971263.0
+              }
+            },
+            {
+              "after_request": 2399,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 3765375740.0,
+                "two_hit": 3546686548.0,
+                "depth": 3540454300.0,
+                "depth_two_hit": 3498685684.0
+              }
+            }
+          ]
+        }
+      },
+      "16384": {
+        "lru": {
+          "token_hit_pct": 31.728012262859927,
+          "compute_saved_pct": 33.73611054636253,
+          "compute_proxy": 61319152815.0,
+          "p95_cold_tokens": 11574,
+          "long_request_p95_cold_tokens": 13653,
+          "long_cutoff_tokens": 9624,
+          "mean_cold_tokens": 3781.1856,
+          "requests": 2500,
+          "evictions": 573238,
+          "admissions": 589622
+        },
+        "two_hit": {
+          "token_hit_pct": 34.1419883640343,
+          "compute_saved_pct": 35.84124076498267,
+          "compute_proxy": 59371111391.0,
+          "p95_cold_tokens": 11367,
+          "long_request_p95_cold_tokens": 13653,
+          "long_cutoff_tokens": 9624,
+          "mean_cold_tokens": 3647.4896,
+          "requests": 2500,
+          "evictions": 137870,
+          "admissions": 154254
+        },
+        "depth": {
+          "token_hit_pct": 35.924101309573366,
+          "compute_saved_pct": 39.43731221982814,
+          "compute_proxy": 56043385583.0,
+          "p95_cold_tokens": 11291,
+          "long_request_p95_cold_tokens": 13653,
+          "long_cutoff_tokens": 9624,
+          "mean_cold_tokens": 3548.7888,
+          "requests": 2500,
+          "evictions": 536926,
+          "admissions": 553310
+        },
+        "depth_two_hit": {
+          "token_hit_pct": 34.60502341608819,
+          "compute_saved_pct": 36.77919497654184,
+          "compute_proxy": 58503149095.0,
+          "p95_cold_tokens": 11346,
+          "long_request_p95_cold_tokens": 13653,
+          "long_cutoff_tokens": 9624,
+          "mean_cold_tokens": 3621.8448,
+          "requests": 2500,
+          "evictions": 133863,
+          "admissions": 150247
+        },
+        "adaptive": {
+          "token_hit_pct": 35.411030276102125,
+          "compute_saved_pct": 38.57588040619346,
+          "compute_proxy": 56840535727.0,
+          "p95_cold_tokens": 11291,
+          "long_request_p95_cold_tokens": 13653,
+          "long_cutoff_tokens": 9624,
+          "mean_cold_tokens": 3577.2048,
+          "requests": 2500,
+          "evictions": 471696,
+          "admissions": 488080,
+          "switches": [
+            {
+              "request_index": 200,
+              "from": "lru",
+              "to": "depth"
+            },
+            {
+              "request_index": 400,
+              "from": "depth",
+              "to": "two_hit"
+            },
+            {
+              "request_index": 500,
+              "from": "two_hit",
+              "to": "depth"
+            },
+            {
+              "request_index": 600,
+              "from": "depth",
+              "to": "two_hit"
+            },
+            {
+              "request_index": 700,
+              "from": "two_hit",
+              "to": "depth"
+            },
+            {
+              "request_index": 1100,
+              "from": "depth",
+              "to": "depth_two_hit"
+            },
+            {
+              "request_index": 1200,
+              "from": "depth_two_hit",
+              "to": "depth"
+            },
+            {
+              "request_index": 1700,
+              "from": "depth",
+              "to": "depth_two_hit"
+            },
+            {
+              "request_index": 1800,
+              "from": "depth_two_hit",
+              "to": "depth"
+            }
+          ],
+          "selection_history": [
+            {
+              "after_request": 99,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 2337005048.0,
+                "two_hit": 2588055696.0,
+                "depth": 2337039744.0,
+                "depth_two_hit": 2588055696.0
+              }
+            },
+            {
+              "after_request": 199,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 2633049031.0,
+                "two_hit": 2645909167.0,
+                "depth": 2408608871.0,
+                "depth_two_hit": 2645909167.0
+              }
+            },
+            {
+              "after_request": 299,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 2913559243.0,
+                "two_hit": 2788982771.0,
+                "depth": 2604014067.0,
+                "depth_two_hit": 2788982771.0
+              }
+            },
+            {
+              "after_request": 399,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 2148310170.0,
+                "two_hit": 2145105930.0,
+                "depth": 2191923050.0,
+                "depth_two_hit": 2145105930.0
+              }
+            },
+            {
+              "after_request": 499,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 2487736702.0,
+                "two_hit": 2465004430.0,
+                "depth": 2284834398.0,
+                "depth_two_hit": 2465004430.0
+              }
+            },
+            {
+              "after_request": 599,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 2839964824.0,
+                "two_hit": 2482361800.0,
+                "depth": 2613795040.0,
+                "depth_two_hit": 2482394960.0
+              }
+            },
+            {
+              "after_request": 699,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 2725844674.0,
+                "two_hit": 2583908314.0,
+                "depth": 2324442626.0,
+                "depth_two_hit": 2587358826.0
+              }
+            },
+            {
+              "after_request": 799,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 2477592082.0,
+                "two_hit": 2451460130.0,
+                "depth": 2263385850.0,
+                "depth_two_hit": 2478533226.0
+              }
+            },
+            {
+              "after_request": 899,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 2087320574.0,
+                "two_hit": 2027676526.0,
+                "depth": 1928259734.0,
+                "depth_two_hit": 1944455950.0
+              }
+            },
+            {
+              "after_request": 999,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 2405144804.0,
+                "two_hit": 2578271364.0,
+                "depth": 2307868180.0,
+                "depth_two_hit": 2585769668.0
+              }
+            },
+            {
+              "after_request": 1099,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 2309925826.0,
+                "two_hit": 1820223458.0,
+                "depth": 1844616762.0,
+                "depth_two_hit": 1775201554.0
+              }
+            },
+            {
+              "after_request": 1199,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 2459473940.0,
+                "two_hit": 2285077116.0,
+                "depth": 2159403564.0,
+                "depth_two_hit": 2291196956.0
+              }
+            },
+            {
+              "after_request": 1299,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 1886524120.0,
+                "two_hit": 1670417416.0,
+                "depth": 1632209256.0,
+                "depth_two_hit": 1676559352.0
+              }
+            },
+            {
+              "after_request": 1399,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 1994583189.0,
+                "two_hit": 1922432693.0,
+                "depth": 1884996461.0,
+                "depth_two_hit": 1873599877.0
+              }
+            },
+            {
+              "after_request": 1499,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 1680096016.0,
+                "two_hit": 1686166832.0,
+                "depth": 1547865088.0,
+                "depth_two_hit": 1693947016.0
+              }
+            },
+            {
+              "after_request": 1599,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 2750891152.0,
+                "two_hit": 2605067216.0,
+                "depth": 2557734984.0,
+                "depth_two_hit": 2573759008.0
+              }
+            },
+            {
+              "after_request": 1699,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 2553230926.0,
+                "two_hit": 2340787582.0,
+                "depth": 2385253350.0,
+                "depth_two_hit": 2308782358.0
+              }
+            },
+            {
+              "after_request": 1799,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 2862278548.0,
+                "two_hit": 2930305348.0,
+                "depth": 2690358420.0,
+                "depth_two_hit": 2927562988.0
+              }
+            },
+            {
+              "after_request": 1899,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 2388190137.0,
+                "two_hit": 2429644329.0,
+                "depth": 1952776873.0,
+                "depth_two_hit": 2237173953.0
+              }
+            },
+            {
+              "after_request": 1999,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 2480486681.0,
+                "two_hit": 2247812217.0,
+                "depth": 2188842577.0,
+                "depth_two_hit": 2200169945.0
+              }
+            },
+            {
+              "after_request": 2099,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 2008112821.0,
+                "two_hit": 2071446293.0,
+                "depth": 1945356525.0,
+                "depth_two_hit": 2043841613.0
+              }
+            },
+            {
+              "after_request": 2199,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 2600559513.0,
+                "two_hit": 2481390009.0,
+                "depth": 2440994393.0,
+                "depth_two_hit": 2425268057.0
+              }
+            },
+            {
+              "after_request": 2299,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 3223045583.0,
+                "two_hit": 3202915847.0,
+                "depth": 3093985943.0,
+                "depth_two_hit": 3179163439.0
+              }
+            },
+            {
+              "after_request": 2399,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 3034903356.0,
+                "two_hit": 2930217100.0,
+                "depth": 2602348804.0,
+                "depth_two_hit": 2712799796.0
+              }
+            }
+          ]
+        }
+      }
+    },
+    "constructed_regime_shift": {
+      "1024": {
+        "lru": {
+          "token_hit_pct": 9.67758793082825,
+          "compute_saved_pct": 5.10809314236792,
+          "compute_proxy": 115607311041.0,
+          "p95_cold_tokens": 11605,
+          "long_request_p95_cold_tokens": 13375,
+          "long_cutoff_tokens": 3357,
+          "mean_cold_tokens": 2488.8608,
+          "requests": 7500,
+          "evictions": 1161238,
+          "admissions": 1162262
+        },
+        "two_hit": {
+          "token_hit_pct": 13.460333239267932,
+          "compute_saved_pct": 8.189247057802461,
+          "compute_proxy": 111853524961.0,
+          "p95_cold_tokens": 10792,
+          "long_request_p95_cold_tokens": 13230,
+          "long_cutoff_tokens": 3357,
+          "mean_cold_tokens": 2384.626133333333,
+          "requests": 7500,
+          "evictions": 472554,
+          "admissions": 473578
+        },
+        "depth": {
+          "token_hit_pct": 12.578131381108493,
+          "compute_saved_pct": 7.414934864949263,
+          "compute_proxy": 112796873593.0,
+          "p95_cold_tokens": 10570,
+          "long_request_p95_cold_tokens": 13167,
+          "long_cutoff_tokens": 3357,
+          "mean_cold_tokens": 2408.935466666667,
+          "requests": 7500,
+          "evictions": 1123773,
+          "admissions": 1124797
+        },
+        "depth_two_hit": {
+          "token_hit_pct": 15.202207711117795,
+          "compute_saved_pct": 10.14817032072316,
+          "compute_proxy": 109466958409.0,
+          "p95_cold_tokens": 10261,
+          "long_request_p95_cold_tokens": 13058,
+          "long_cutoff_tokens": 3357,
+          "mean_cold_tokens": 2336.6282666666666,
+          "requests": 7500,
+          "evictions": 450055,
+          "admissions": 451079
+        },
+        "adaptive": {
+          "token_hit_pct": 15.211188440871766,
+          "compute_saved_pct": 10.136544912669576,
+          "compute_proxy": 109481121705.0,
+          "p95_cold_tokens": 10261,
+          "long_request_p95_cold_tokens": 13058,
+          "long_cutoff_tokens": 3357,
+          "mean_cold_tokens": 2336.3808,
+          "requests": 7500,
+          "evictions": 475074,
+          "admissions": 476098,
+          "switches": [
+            {
+              "request_index": 300,
+              "from": "lru",
+              "to": "depth_two_hit"
+            },
+            {
+              "request_index": 2600,
+              "from": "depth_two_hit",
+              "to": "lru"
+            },
+            {
+              "request_index": 2700,
+              "from": "lru",
+              "to": "two_hit"
+            },
+            {
+              "request_index": 4800,
+              "from": "two_hit",
+              "to": "depth_two_hit"
+            }
+          ],
+          "selection_history": [
+            {
+              "after_request": 99,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 819264547.0,
+                "two_hit": 819988643.0,
+                "depth": 821271883.0,
+                "depth_two_hit": 819988643.0
+              }
+            },
+            {
+              "after_request": 199,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 656387315.0,
+                "two_hit": 643629811.0,
+                "depth": 656353643.0,
+                "depth_two_hit": 643629811.0
+              }
+            },
+            {
+              "after_request": 299,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 632658181.0,
+                "two_hit": 619348261.0,
+                "depth": 630647381.0,
+                "depth_two_hit": 588149461.0
+              }
+            },
+            {
+              "after_request": 399,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 648637000.0,
+                "two_hit": 630617024.0,
+                "depth": 644308888.0,
+                "depth_two_hit": 642337376.0
+              }
+            },
+            {
+              "after_request": 499,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 531024047.0,
+                "two_hit": 505090359.0,
+                "depth": 525334711.0,
+                "depth_two_hit": 507488823.0
+              }
+            },
+            {
+              "after_request": 599,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 649065728.0,
+                "two_hit": 634231224.0,
+                "depth": 646370320.0,
+                "depth_two_hit": 642478680.0
+              }
+            },
+            {
+              "after_request": 699,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 458895056.0,
+                "two_hit": 441490880.0,
+                "depth": 449293184.0,
+                "depth_two_hit": 438474984.0
+              }
+            },
+            {
+              "after_request": 799,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 1085414564.0,
+                "two_hit": 1069273812.0,
+                "depth": 1088004788.0,
+                "depth_two_hit": 1076167996.0
+              }
+            },
+            {
+              "after_request": 899,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 985624023.0,
+                "two_hit": 975880847.0,
+                "depth": 985650287.0,
+                "depth_two_hit": 986289919.0
+              }
+            },
+            {
+              "after_request": 999,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 633919638.0,
+                "two_hit": 627088974.0,
+                "depth": 633383574.0,
+                "depth_two_hit": 632123542.0
+              }
+            },
+            {
+              "after_request": 1099,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 1320972792.0,
+                "two_hit": 1308226008.0,
+                "depth": 1324961296.0,
+                "depth_two_hit": 1313923936.0
+              }
+            },
+            {
+              "after_request": 1199,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 780829460.0,
+                "two_hit": 777561532.0,
+                "depth": 780034932.0,
+                "depth_two_hit": 779828124.0
+              }
+            },
+            {
+              "after_request": 1299,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 1058715205.0,
+                "two_hit": 1053785877.0,
+                "depth": 1067169293.0,
+                "depth_two_hit": 1063335877.0
+              }
+            },
+            {
+              "after_request": 1399,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 942683528.0,
+                "two_hit": 931486776.0,
+                "depth": 940875664.0,
+                "depth_two_hit": 932625952.0
+              }
+            },
+            {
+              "after_request": 1499,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 774083315.0,
+                "two_hit": 771424675.0,
+                "depth": 776023459.0,
+                "depth_two_hit": 781669667.0
+              }
+            },
+            {
+              "after_request": 1599,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 958390314.0,
+                "two_hit": 952968210.0,
+                "depth": 965896402.0,
+                "depth_two_hit": 950931650.0
+              }
+            },
+            {
+              "after_request": 1699,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 1029505900.0,
+                "two_hit": 1022577284.0,
+                "depth": 1025380708.0,
+                "depth_two_hit": 1032682364.0
+              }
+            },
+            {
+              "after_request": 1799,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 1214050259.0,
+                "two_hit": 1206166067.0,
+                "depth": 1209549483.0,
+                "depth_two_hit": 1208807675.0
+              }
+            },
+            {
+              "after_request": 1899,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 1117406825.0,
+                "two_hit": 1106939553.0,
+                "depth": 1110887889.0,
+                "depth_two_hit": 1112525025.0
+              }
+            },
+            {
+              "after_request": 1999,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 743989328.0,
+                "two_hit": 742480520.0,
+                "depth": 742812120.0,
+                "depth_two_hit": 746975680.0
+              }
+            },
+            {
+              "after_request": 2099,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 839755581.0,
+                "two_hit": 834046293.0,
+                "depth": 834835869.0,
+                "depth_two_hit": 834817933.0
+              }
+            },
+            {
+              "after_request": 2199,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 1002576618.0,
+                "two_hit": 999295906.0,
+                "depth": 1008027090.0,
+                "depth_two_hit": 1002275378.0
+              }
+            },
+            {
+              "after_request": 2299,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 824665267.0,
+                "two_hit": 817553819.0,
+                "depth": 814338515.0,
+                "depth_two_hit": 814303307.0
+              }
+            },
+            {
+              "after_request": 2399,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 817566919.0,
+                "two_hit": 809951807.0,
+                "depth": 816468671.0,
+                "depth_two_hit": 812638111.0
+              }
+            },
+            {
+              "after_request": 2499,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 806399917.0,
+                "two_hit": 804454293.0,
+                "depth": 802926637.0,
+                "depth_two_hit": 801281245.0
+              }
+            },
+            {
+              "after_request": 2599,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 248542994.0,
+                "two_hit": 256475930.0,
+                "depth": 255435322.0,
+                "depth_two_hit": 256851954.0
+              }
+            },
+            {
+              "after_request": 2699,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 177452633.0,
+                "two_hit": 164638537.0,
+                "depth": 177377265.0,
+                "depth_two_hit": 173614697.0
+              }
+            },
+            {
+              "after_request": 2799,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 130104113.0,
+                "two_hit": 128475641.0,
+                "depth": 135058161.0,
+                "depth_two_hit": 128641697.0
+              }
+            },
+            {
+              "after_request": 2899,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 138731998.0,
+                "two_hit": 126674702.0,
+                "depth": 137374366.0,
+                "depth_two_hit": 126773670.0
+              }
+            },
+            {
+              "after_request": 2999,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 202751093.0,
+                "two_hit": 188948917.0,
+                "depth": 202790349.0,
+                "depth_two_hit": 188981821.0
+              }
+            },
+            {
+              "after_request": 3099,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 169677473.0,
+                "two_hit": 164061769.0,
+                "depth": 163286433.0,
+                "depth_two_hit": 161338577.0
+              }
+            },
+            {
+              "after_request": 3199,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 176876905.0,
+                "two_hit": 168299865.0,
+                "depth": 176068521.0,
+                "depth_two_hit": 169554809.0
+              }
+            },
+            {
+              "after_request": 3299,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 197306090.0,
+                "two_hit": 192058018.0,
+                "depth": 194771866.0,
+                "depth_two_hit": 191002066.0
+              }
+            },
+            {
+              "after_request": 3399,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 164986516.0,
+                "two_hit": 157053476.0,
+                "depth": 162651436.0,
+                "depth_two_hit": 157120308.0
+              }
+            },
+            {
+              "after_request": 3499,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 191883868.0,
+                "two_hit": 182777876.0,
+                "depth": 186404164.0,
+                "depth_two_hit": 183932812.0
+              }
+            },
+            {
+              "after_request": 3599,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 210136549.0,
+                "two_hit": 190883109.0,
+                "depth": 201881917.0,
+                "depth_two_hit": 192680941.0
+              }
+            },
+            {
+              "after_request": 3699,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 161832699.0,
+                "two_hit": 160419123.0,
+                "depth": 163743387.0,
+                "depth_two_hit": 161445083.0
+              }
+            },
+            {
+              "after_request": 3799,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 204110906.0,
+                "two_hit": 196688178.0,
+                "depth": 200966786.0,
+                "depth_two_hit": 200002210.0
+              }
+            },
+            {
+              "after_request": 3899,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 152957566.0,
+                "two_hit": 145101230.0,
+                "depth": 160894598.0,
+                "depth_two_hit": 159376246.0
+              }
+            },
+            {
+              "after_request": 3999,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 161404310.0,
+                "two_hit": 144443846.0,
+                "depth": 145682766.0,
+                "depth_two_hit": 142212326.0
+              }
+            },
+            {
+              "after_request": 4099,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 153718840.0,
+                "two_hit": 136482720.0,
+                "depth": 138171920.0,
+                "depth_two_hit": 134087192.0
+              }
+            },
+            {
+              "after_request": 4199,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 300099767.0,
+                "two_hit": 295899383.0,
+                "depth": 308005967.0,
+                "depth_two_hit": 300950495.0
+              }
+            },
+            {
+              "after_request": 4299,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 131869559.0,
+                "two_hit": 122851519.0,
+                "depth": 125412831.0,
+                "depth_two_hit": 125309767.0
+              }
+            },
+            {
+              "after_request": 4399,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 291325044.0,
+                "two_hit": 281899548.0,
+                "depth": 285141620.0,
+                "depth_two_hit": 283429516.0
+              }
+            },
+            {
+              "after_request": 4499,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 126726156.0,
+                "two_hit": 122010244.0,
+                "depth": 129725308.0,
+                "depth_two_hit": 129216780.0
+              }
+            },
+            {
+              "after_request": 4599,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 146471212.0,
+                "two_hit": 143709028.0,
+                "depth": 149169396.0,
+                "depth_two_hit": 148970180.0
+              }
+            },
+            {
+              "after_request": 4699,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 103395158.0,
+                "two_hit": 91577422.0,
+                "depth": 92879742.0,
+                "depth_two_hit": 92879742.0
+              }
+            },
+            {
+              "after_request": 4799,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 130997099.0,
+                "two_hit": 118628067.0,
+                "depth": 115060307.0,
+                "depth_two_hit": 115025867.0
+              }
+            },
+            {
+              "after_request": 4899,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 107936835.0,
+                "two_hit": 97015267.0,
+                "depth": 99322731.0,
+                "depth_two_hit": 97184003.0
+              }
+            },
+            {
+              "after_request": 4999,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 417776940.0,
+                "two_hit": 404570796.0,
+                "depth": 424410116.0,
+                "depth_two_hit": 400869628.0
+              }
+            },
+            {
+              "after_request": 5099,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 2919045584.0,
+                "two_hit": 2832720728.0,
+                "depth": 2921311152.0,
+                "depth_two_hit": 2827076784.0
+              }
+            },
+            {
+              "after_request": 5199,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3347994431.0,
+                "two_hit": 3288241175.0,
+                "depth": 3357610983.0,
+                "depth_two_hit": 3252481399.0
+              }
+            },
+            {
+              "after_request": 5299,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 4143788691.0,
+                "two_hit": 4094851707.0,
+                "depth": 4051539387.0,
+                "depth_two_hit": 3913637115.0
+              }
+            },
+            {
+              "after_request": 5399,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3583081610.0,
+                "two_hit": 3361765234.0,
+                "depth": 3397421050.0,
+                "depth_two_hit": 3348266114.0
+              }
+            },
+            {
+              "after_request": 5499,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3488543774.0,
+                "two_hit": 3316720590.0,
+                "depth": 3383336862.0,
+                "depth_two_hit": 3254000798.0
+              }
+            },
+            {
+              "after_request": 5599,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3325091144.0,
+                "two_hit": 3278007056.0,
+                "depth": 3223711472.0,
+                "depth_two_hit": 3162544120.0
+              }
+            },
+            {
+              "after_request": 5699,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3032685906.0,
+                "two_hit": 3014400890.0,
+                "depth": 3023755658.0,
+                "depth_two_hit": 3001153290.0
+              }
+            },
+            {
+              "after_request": 5799,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3903629786.0,
+                "two_hit": 3769491914.0,
+                "depth": 3825600266.0,
+                "depth_two_hit": 3620155162.0
+              }
+            },
+            {
+              "after_request": 5899,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 2928394678.0,
+                "two_hit": 2643158862.0,
+                "depth": 2720642438.0,
+                "depth_two_hit": 2550944022.0
+              }
+            },
+            {
+              "after_request": 5999,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3730586172.0,
+                "two_hit": 3553812988.0,
+                "depth": 3632586796.0,
+                "depth_two_hit": 3412168652.0
+              }
+            },
+            {
+              "after_request": 6099,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3615711042.0,
+                "two_hit": 3513935498.0,
+                "depth": 3498230610.0,
+                "depth_two_hit": 3437855978.0
+              }
+            },
+            {
+              "after_request": 6199,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3985674860.0,
+                "two_hit": 3835377092.0,
+                "depth": 3858665388.0,
+                "depth_two_hit": 3720391188.0
+              }
+            },
+            {
+              "after_request": 6299,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 4344345976.0,
+                "two_hit": 3835065912.0,
+                "depth": 4157022952.0,
+                "depth_two_hit": 3737532816.0
+              }
+            },
+            {
+              "after_request": 6399,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 4431977925.0,
+                "two_hit": 4334454525.0,
+                "depth": 4331240573.0,
+                "depth_two_hit": 4177187285.0
+              }
+            },
+            {
+              "after_request": 6499,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 2948044120.0,
+                "two_hit": 2791049152.0,
+                "depth": 2818550336.0,
+                "depth_two_hit": 2654718552.0
+              }
+            },
+            {
+              "after_request": 6599,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3805622496.0,
+                "two_hit": 3677274592.0,
+                "depth": 3686319840.0,
+                "depth_two_hit": 3513766992.0
+              }
+            },
+            {
+              "after_request": 6699,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 2900735454.0,
+                "two_hit": 2800798918.0,
+                "depth": 2804425726.0,
+                "depth_two_hit": 2716044846.0
+              }
+            },
+            {
+              "after_request": 6799,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 4019685556.0,
+                "two_hit": 3983686300.0,
+                "depth": 3951100548.0,
+                "depth_two_hit": 3872864868.0
+              }
+            },
+            {
+              "after_request": 6899,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3664195641.0,
+                "two_hit": 3531601081.0,
+                "depth": 3462904033.0,
+                "depth_two_hit": 3404983505.0
+              }
+            },
+            {
+              "after_request": 6999,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 2949611465.0,
+                "two_hit": 2933300201.0,
+                "depth": 2897897201.0,
+                "depth_two_hit": 2875132169.0
+              }
+            },
+            {
+              "after_request": 7099,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3109878437.0,
+                "two_hit": 3002010221.0,
+                "depth": 2948476501.0,
+                "depth_two_hit": 2910890869.0
+              }
+            },
+            {
+              "after_request": 7199,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3350765137.0,
+                "two_hit": 3348274857.0,
+                "depth": 3288296209.0,
+                "depth_two_hit": 3201311825.0
+              }
+            },
+            {
+              "after_request": 7299,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 5155543639.0,
+                "two_hit": 4967739215.0,
+                "depth": 4964598967.0,
+                "depth_two_hit": 4708953455.0
+              }
+            },
+            {
+              "after_request": 7399,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3910231644.0,
+                "two_hit": 3796894724.0,
+                "depth": 3818294812.0,
+                "depth_two_hit": 3779068532.0
+              }
+            }
+          ]
+        }
+      },
+      "4096": {
+        "lru": {
+          "token_hit_pct": 19.1325156998253,
+          "compute_saved_pct": 15.318815542053132,
+          "compute_proxy": 103167534041.0,
+          "p95_cold_tokens": 10261,
+          "long_request_p95_cold_tokens": 13087,
+          "long_cutoff_tokens": 3357,
+          "mean_cold_tokens": 2228.3274666666666,
+          "requests": 7500,
+          "evictions": 1036876,
+          "admissions": 1040972
+        },
+        "two_hit": {
+          "token_hit_pct": 25.341916123855103,
+          "compute_saved_pct": 22.57374643805431,
+          "compute_proxy": 94328813433.0,
+          "p95_cold_tokens": 9660,
+          "long_request_p95_cold_tokens": 12788,
+          "long_cutoff_tokens": 3357,
+          "mean_cold_tokens": 2057.2256,
+          "requests": 7500,
+          "evictions": 316013,
+          "admissions": 320109
+        },
+        "depth": {
+          "token_hit_pct": 25.52640818423193,
+          "compute_saved_pct": 24.637770741105992,
+          "compute_proxy": 91814201729.0,
+          "p95_cold_tokens": 9522,
+          "long_request_p95_cold_tokens": 12881,
+          "long_cutoff_tokens": 3357,
+          "mean_cold_tokens": 2052.141866666667,
+          "requests": 7500,
+          "evictions": 954289,
+          "admissions": 958385
+        },
+        "depth_two_hit": {
+          "token_hit_pct": 27.080926052593785,
+          "compute_saved_pct": 25.808871837699463,
+          "compute_proxy": 90387443081.0,
+          "p95_cold_tokens": 9460,
+          "long_request_p95_cold_tokens": 12717,
+          "long_cutoff_tokens": 3357,
+          "mean_cold_tokens": 2009.3066666666666,
+          "requests": 7500,
+          "evictions": 293551,
+          "admissions": 297647
+        },
+        "adaptive": {
+          "token_hit_pct": 26.296738020887165,
+          "compute_saved_pct": 24.612354070474606,
+          "compute_proxy": 91845166993.0,
+          "p95_cold_tokens": 9513,
+          "long_request_p95_cold_tokens": 12810,
+          "long_cutoff_tokens": 3357,
+          "mean_cold_tokens": 2030.9152,
+          "requests": 7500,
+          "evictions": 486838,
+          "admissions": 490934,
+          "switches": [
+            {
+              "request_index": 300,
+              "from": "lru",
+              "to": "two_hit"
+            },
+            {
+              "request_index": 1200,
+              "from": "two_hit",
+              "to": "depth_two_hit"
+            },
+            {
+              "request_index": 2600,
+              "from": "depth_two_hit",
+              "to": "lru"
+            },
+            {
+              "request_index": 3000,
+              "from": "lru",
+              "to": "two_hit"
+            },
+            {
+              "request_index": 4500,
+              "from": "two_hit",
+              "to": "depth_two_hit"
+            },
+            {
+              "request_index": 5100,
+              "from": "depth_two_hit",
+              "to": "depth"
+            },
+            {
+              "request_index": 5200,
+              "from": "depth",
+              "to": "two_hit"
+            },
+            {
+              "request_index": 5300,
+              "from": "two_hit",
+              "to": "depth_two_hit"
+            },
+            {
+              "request_index": 5500,
+              "from": "depth_two_hit",
+              "to": "two_hit"
+            },
+            {
+              "request_index": 5600,
+              "from": "two_hit",
+              "to": "depth"
+            },
+            {
+              "request_index": 5800,
+              "from": "depth",
+              "to": "depth_two_hit"
+            },
+            {
+              "request_index": 6800,
+              "from": "depth_two_hit",
+              "to": "two_hit"
+            },
+            {
+              "request_index": 6900,
+              "from": "two_hit",
+              "to": "depth"
+            }
+          ],
+          "selection_history": [
+            {
+              "after_request": 99,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 816060395.0,
+                "two_hit": 819988643.0,
+                "depth": 818036363.0,
+                "depth_two_hit": 819988643.0
+              }
+            },
+            {
+              "after_request": 199,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 643703555.0,
+                "two_hit": 643629811.0,
+                "depth": 650344483.0,
+                "depth_two_hit": 643629811.0
+              }
+            },
+            {
+              "after_request": 299,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 615935941.0,
+                "two_hit": 575278837.0,
+                "depth": 591684453.0,
+                "depth_two_hit": 575278837.0
+              }
+            },
+            {
+              "after_request": 399,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 628484656.0,
+                "two_hit": 612369392.0,
+                "depth": 642260048.0,
+                "depth_two_hit": 612369392.0
+              }
+            },
+            {
+              "after_request": 499,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 516094687.0,
+                "two_hit": 502941999.0,
+                "depth": 508187951.0,
+                "depth_two_hit": 502941999.0
+              }
+            },
+            {
+              "after_request": 599,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 617576504.0,
+                "two_hit": 606256424.0,
+                "depth": 621559088.0,
+                "depth_two_hit": 608921536.0
+              }
+            },
+            {
+              "after_request": 699,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 435716584.0,
+                "two_hit": 416274192.0,
+                "depth": 433387728.0,
+                "depth_two_hit": 417977304.0
+              }
+            },
+            {
+              "after_request": 799,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 1068099420.0,
+                "two_hit": 1052515620.0,
+                "depth": 1066358212.0,
+                "depth_two_hit": 1053925788.0
+              }
+            },
+            {
+              "after_request": 899,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 974093071.0,
+                "two_hit": 966404247.0,
+                "depth": 974006999.0,
+                "depth_two_hit": 966596159.0
+              }
+            },
+            {
+              "after_request": 999,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 616208070.0,
+                "two_hit": 615718662.0,
+                "depth": 624755398.0,
+                "depth_two_hit": 617476710.0
+              }
+            },
+            {
+              "after_request": 1099,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 1304378264.0,
+                "two_hit": 1283099392.0,
+                "depth": 1301184184.0,
+                "depth_two_hit": 1290665928.0
+              }
+            },
+            {
+              "after_request": 1199,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 776619364.0,
+                "two_hit": 765214444.0,
+                "depth": 716477708.0,
+                "depth_two_hit": 708085468.0
+              }
+            },
+            {
+              "after_request": 1299,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 1054607301.0,
+                "two_hit": 1035784093.0,
+                "depth": 914875285.0,
+                "depth_two_hit": 907095277.0
+              }
+            },
+            {
+              "after_request": 1399,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 930780056.0,
+                "two_hit": 923224880.0,
+                "depth": 930809640.0,
+                "depth_two_hit": 855346000.0
+              }
+            },
+            {
+              "after_request": 1499,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 767712147.0,
+                "two_hit": 758065643.0,
+                "depth": 766889915.0,
+                "depth_two_hit": 759796963.0
+              }
+            },
+            {
+              "after_request": 1599,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 951654146.0,
+                "two_hit": 941833402.0,
+                "depth": 948310554.0,
+                "depth_two_hit": 943607082.0
+              }
+            },
+            {
+              "after_request": 1699,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 1013793780.0,
+                "two_hit": 1006286508.0,
+                "depth": 1010797916.0,
+                "depth_two_hit": 1005952740.0
+              }
+            },
+            {
+              "after_request": 1799,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 1205382019.0,
+                "two_hit": 1202295659.0,
+                "depth": 1207286699.0,
+                "depth_two_hit": 1201280115.0
+              }
+            },
+            {
+              "after_request": 1899,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 1108235081.0,
+                "two_hit": 1100394577.0,
+                "depth": 1107762481.0,
+                "depth_two_hit": 1078623473.0
+              }
+            },
+            {
+              "after_request": 1999,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 736612720.0,
+                "two_hit": 727229504.0,
+                "depth": 734145096.0,
+                "depth_two_hit": 730728960.0
+              }
+            },
+            {
+              "after_request": 2099,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 827956405.0,
+                "two_hit": 818255005.0,
+                "depth": 826546309.0,
+                "depth_two_hit": 825050301.0
+              }
+            },
+            {
+              "after_request": 2199,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 994767042.0,
+                "two_hit": 994676010.0,
+                "depth": 996293018.0,
+                "depth_two_hit": 994879578.0
+              }
+            },
+            {
+              "after_request": 2299,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 813902963.0,
+                "two_hit": 808204835.0,
+                "depth": 810475643.0,
+                "depth_two_hit": 809768923.0
+              }
+            },
+            {
+              "after_request": 2399,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 801071143.0,
+                "two_hit": 786516471.0,
+                "depth": 803734751.0,
+                "depth_two_hit": 802435895.0
+              }
+            },
+            {
+              "after_request": 2499,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 795741941.0,
+                "two_hit": 786485221.0,
+                "depth": 789253701.0,
+                "depth_two_hit": 787062373.0
+              }
+            },
+            {
+              "after_request": 2599,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 243594306.0,
+                "two_hit": 256475930.0,
+                "depth": 253775986.0,
+                "depth_two_hit": 256851954.0
+              }
+            },
+            {
+              "after_request": 2699,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 157757113.0,
+                "two_hit": 164638537.0,
+                "depth": 168452321.0,
+                "depth_two_hit": 165007393.0
+              }
+            },
+            {
+              "after_request": 2799,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 114484041.0,
+                "two_hit": 128475641.0,
+                "depth": 117494937.0,
+                "depth_two_hit": 128475641.0
+              }
+            },
+            {
+              "after_request": 2899,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 124078934.0,
+                "two_hit": 125862102.0,
+                "depth": 125322222.0,
+                "depth_two_hit": 125862102.0
+              }
+            },
+            {
+              "after_request": 2999,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 192552277.0,
+                "two_hit": 183596453.0,
+                "depth": 185729661.0,
+                "depth_two_hit": 183596453.0
+              }
+            },
+            {
+              "after_request": 3099,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 151690689.0,
+                "two_hit": 144011425.0,
+                "depth": 151611313.0,
+                "depth_two_hit": 144011425.0
+              }
+            },
+            {
+              "after_request": 3199,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 164486401.0,
+                "two_hit": 142661889.0,
+                "depth": 160843761.0,
+                "depth_two_hit": 142661889.0
+              }
+            },
+            {
+              "after_request": 3299,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 190708850.0,
+                "two_hit": 176169202.0,
+                "depth": 184134458.0,
+                "depth_two_hit": 176202106.0
+              }
+            },
+            {
+              "after_request": 3399,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 156846836.0,
+                "two_hit": 140348076.0,
+                "depth": 156713684.0,
+                "depth_two_hit": 140799124.0
+              }
+            },
+            {
+              "after_request": 3499,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 182673532.0,
+                "two_hit": 164796052.0,
+                "depth": 182332972.0,
+                "depth_two_hit": 165465004.0
+              }
+            },
+            {
+              "after_request": 3599,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 197199421.0,
+                "two_hit": 160338541.0,
+                "depth": 194243053.0,
+                "depth_two_hit": 160338541.0
+              }
+            },
+            {
+              "after_request": 3699,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 155123171.0,
+                "two_hit": 136885739.0,
+                "depth": 145644419.0,
+                "depth_two_hit": 136885739.0
+              }
+            },
+            {
+              "after_request": 3799,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 192294082.0,
+                "two_hit": 174859434.0,
+                "depth": 186226962.0,
+                "depth_two_hit": 174859434.0
+              }
+            },
+            {
+              "after_request": 3899,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 134511182.0,
+                "two_hit": 111705894.0,
+                "depth": 134290462.0,
+                "depth_two_hit": 111705894.0
+              }
+            },
+            {
+              "after_request": 3999,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 140916542.0,
+                "two_hit": 124073470.0,
+                "depth": 137314342.0,
+                "depth_two_hit": 124073470.0
+              }
+            },
+            {
+              "after_request": 4099,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 134324552.0,
+                "two_hit": 123373704.0,
+                "depth": 127706664.0,
+                "depth_two_hit": 123373704.0
+              }
+            },
+            {
+              "after_request": 4199,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 285575559.0,
+                "two_hit": 193048375.0,
+                "depth": 284147783.0,
+                "depth_two_hit": 193048375.0
+              }
+            },
+            {
+              "after_request": 4299,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 115282487.0,
+                "two_hit": 115878455.0,
+                "depth": 116127343.0,
+                "depth_two_hit": 115346495.0
+              }
+            },
+            {
+              "after_request": 4399,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 268758772.0,
+                "two_hit": 178539900.0,
+                "depth": 199065668.0,
+                "depth_two_hit": 178304196.0
+              }
+            },
+            {
+              "after_request": 4499,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 117996100.0,
+                "two_hit": 93813388.0,
+                "depth": 111119212.0,
+                "depth_two_hit": 90972164.0
+              }
+            },
+            {
+              "after_request": 4599,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 140934076.0,
+                "two_hit": 133381764.0,
+                "depth": 135151772.0,
+                "depth_two_hit": 133998868.0
+              }
+            },
+            {
+              "after_request": 4699,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 87733038.0,
+                "two_hit": 79156662.0,
+                "depth": 83694382.0,
+                "depth_two_hit": 79189566.0
+              }
+            },
+            {
+              "after_request": 4799,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 113845435.0,
+                "two_hit": 103886147.0,
+                "depth": 110492051.0,
+                "depth_two_hit": 103886147.0
+              }
+            },
+            {
+              "after_request": 4899,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 93693867.0,
+                "two_hit": 87365835.0,
+                "depth": 91915699.0,
+                "depth_two_hit": 87365835.0
+              }
+            },
+            {
+              "after_request": 4999,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 411088084.0,
+                "two_hit": 392110836.0,
+                "depth": 402955340.0,
+                "depth_two_hit": 393096012.0
+              }
+            },
+            {
+              "after_request": 5099,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 2721451080.0,
+                "two_hit": 2588055696.0,
+                "depth": 2380950184.0,
+                "depth_two_hit": 2588055696.0
+              }
+            },
+            {
+              "after_request": 5199,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 3281335831.0,
+                "two_hit": 2645909167.0,
+                "depth": 2806263631.0,
+                "depth_two_hit": 2646216823.0
+              }
+            },
+            {
+              "after_request": 5299,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3841637859.0,
+                "two_hit": 3202506619.0,
+                "depth": 2979922475.0,
+                "depth_two_hit": 2897002307.0
+              }
+            },
+            {
+              "after_request": 5399,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3020230546.0,
+                "two_hit": 2501371778.0,
+                "depth": 2694846042.0,
+                "depth_two_hit": 2537724554.0
+              }
+            },
+            {
+              "after_request": 5499,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 3126714054.0,
+                "two_hit": 2722316670.0,
+                "depth": 2921259198.0,
+                "depth_two_hit": 2888475502.0
+              }
+            },
+            {
+              "after_request": 5599,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 3237120448.0,
+                "two_hit": 3017258048.0,
+                "depth": 2827748672.0,
+                "depth_two_hit": 2835990048.0
+              }
+            },
+            {
+              "after_request": 5699,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 3001006514.0,
+                "two_hit": 2915551458.0,
+                "depth": 2733362618.0,
+                "depth_two_hit": 2720282610.0
+              }
+            },
+            {
+              "after_request": 5799,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3550826018.0,
+                "two_hit": 3016357706.0,
+                "depth": 2846268970.0,
+                "depth_two_hit": 2784081690.0
+              }
+            },
+            {
+              "after_request": 5899,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 2444720574.0,
+                "two_hit": 2180861782.0,
+                "depth": 2076260582.0,
+                "depth_two_hit": 2081481878.0
+              }
+            },
+            {
+              "after_request": 5999,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3302285652.0,
+                "two_hit": 2889489884.0,
+                "depth": 2808091340.0,
+                "depth_two_hit": 2810194188.0
+              }
+            },
+            {
+              "after_request": 6099,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3146365066.0,
+                "two_hit": 2945538906.0,
+                "depth": 2352690714.0,
+                "depth_two_hit": 2333751106.0
+              }
+            },
+            {
+              "after_request": 6199,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3372660236.0,
+                "two_hit": 2918236636.0,
+                "depth": 2831163852.0,
+                "depth_two_hit": 2687130252.0
+              }
+            },
+            {
+              "after_request": 6299,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 2562078752.0,
+                "two_hit": 2157192896.0,
+                "depth": 2011782720.0,
+                "depth_two_hit": 1901688568.0
+              }
+            },
+            {
+              "after_request": 6399,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 2823671197.0,
+                "two_hit": 2494008045.0,
+                "depth": 2473115677.0,
+                "depth_two_hit": 2395387125.0
+              }
+            },
+            {
+              "after_request": 6499,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 2391094496.0,
+                "two_hit": 1916773904.0,
+                "depth": 1864804288.0,
+                "depth_two_hit": 1840065608.0
+              }
+            },
+            {
+              "after_request": 6599,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 3078003744.0,
+                "two_hit": 3035279720.0,
+                "depth": 2852381360.0,
+                "depth_two_hit": 2823752344.0
+              }
+            },
+            {
+              "after_request": 6699,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 2725129246.0,
+                "two_hit": 2514540022.0,
+                "depth": 2448819654.0,
+                "depth_two_hit": 2419157838.0
+              }
+            },
+            {
+              "after_request": 6799,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 3805325052.0,
+                "two_hit": 3361602252.0,
+                "depth": 3492298228.0,
+                "depth_two_hit": 3494786764.0
+              }
+            },
+            {
+              "after_request": 6899,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 3089794185.0,
+                "two_hit": 2983042609.0,
+                "depth": 2657892537.0,
+                "depth_two_hit": 2661204521.0
+              }
+            },
+            {
+              "after_request": 6999,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 2821409353.0,
+                "two_hit": 2610210705.0,
+                "depth": 2286513537.0,
+                "depth_two_hit": 2290040673.0
+              }
+            },
+            {
+              "after_request": 7099,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 2627524605.0,
+                "two_hit": 2450130269.0,
+                "depth": 2230802245.0,
+                "depth_two_hit": 2224245605.0
+              }
+            },
+            {
+              "after_request": 7199,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 3190802625.0,
+                "two_hit": 2936450857.0,
+                "depth": 2798105857.0,
+                "depth_two_hit": 2796239761.0
+              }
+            },
+            {
+              "after_request": 7299,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 4303970183.0,
+                "two_hit": 3788513711.0,
+                "depth": 3759217655.0,
+                "depth_two_hit": 3721971263.0
+              }
+            },
+            {
+              "after_request": 7399,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 3765375740.0,
+                "two_hit": 3546686548.0,
+                "depth": 3540454300.0,
+                "depth_two_hit": 3498685684.0
+              }
+            }
+          ]
+        }
+      },
+      "16384": {
+        "lru": {
+          "token_hit_pct": 31.547058443260177,
+          "compute_saved_pct": 30.227141673366386,
+          "compute_proxy": 85004641617.0,
+          "p95_cold_tokens": 9337,
+          "long_request_p95_cold_tokens": 12573,
+          "long_cutoff_tokens": 3357,
+          "mean_cold_tokens": 1886.2410666666667,
+          "requests": 7500,
+          "evictions": 864235,
+          "admissions": 880619
+        },
+        "two_hit": {
+          "token_hit_pct": 33.40444368056628,
+          "compute_saved_pct": 32.183650907511904,
+          "compute_proxy": 82621016089.0,
+          "p95_cold_tokens": 8984,
+          "long_request_p95_cold_tokens": 12540,
+          "long_cutoff_tokens": 3357,
+          "mean_cold_tokens": 1835.0602666666666,
+          "requests": 7500,
+          "evictions": 199585,
+          "admissions": 215969
+        },
+        "depth": {
+          "token_hit_pct": 34.31622001084656,
+          "compute_saved_pct": 34.718323080168226,
+          "compute_proxy": 79533011601.0,
+          "p95_cold_tokens": 8917,
+          "long_request_p95_cold_tokens": 12465,
+          "long_cutoff_tokens": 3357,
+          "mean_cold_tokens": 1809.936,
+          "requests": 7500,
+          "evictions": 828467,
+          "admissions": 844851
+        },
+        "depth_two_hit": {
+          "token_hit_pct": 33.80013773032959,
+          "compute_saved_pct": 33.03610246465727,
+          "compute_proxy": 81582469857.0,
+          "p95_cold_tokens": 8948,
+          "long_request_p95_cold_tokens": 12417,
+          "long_cutoff_tokens": 3357,
+          "mean_cold_tokens": 1824.1568,
+          "requests": 7500,
+          "evictions": 194474,
+          "admissions": 210858
+        },
+        "adaptive": {
+          "token_hit_pct": 34.319626494546334,
+          "compute_saved_pct": 34.113933165089435,
+          "compute_proxy": 80269343025.0,
+          "p95_cold_tokens": 8939,
+          "long_request_p95_cold_tokens": 12474,
+          "long_cutoff_tokens": 3357,
+          "mean_cold_tokens": 1809.8421333333333,
+          "requests": 7500,
+          "evictions": 631735,
+          "admissions": 648119,
+          "switches": [
+            {
+              "request_index": 900,
+              "from": "lru",
+              "to": "two_hit"
+            },
+            {
+              "request_index": 1000,
+              "from": "two_hit",
+              "to": "lru"
+            },
+            {
+              "request_index": 1200,
+              "from": "lru",
+              "to": "two_hit"
+            },
+            {
+              "request_index": 1800,
+              "from": "two_hit",
+              "to": "depth_two_hit"
+            },
+            {
+              "request_index": 2600,
+              "from": "depth_two_hit",
+              "to": "lru"
+            },
+            {
+              "request_index": 4300,
+              "from": "lru",
+              "to": "depth"
+            },
+            {
+              "request_index": 4600,
+              "from": "depth",
+              "to": "two_hit"
+            },
+            {
+              "request_index": 5100,
+              "from": "two_hit",
+              "to": "lru"
+            },
+            {
+              "request_index": 5200,
+              "from": "lru",
+              "to": "depth"
+            },
+            {
+              "request_index": 5400,
+              "from": "depth",
+              "to": "two_hit"
+            },
+            {
+              "request_index": 5500,
+              "from": "two_hit",
+              "to": "depth"
+            },
+            {
+              "request_index": 5600,
+              "from": "depth",
+              "to": "two_hit"
+            },
+            {
+              "request_index": 5700,
+              "from": "two_hit",
+              "to": "depth"
+            },
+            {
+              "request_index": 6100,
+              "from": "depth",
+              "to": "depth_two_hit"
+            },
+            {
+              "request_index": 6200,
+              "from": "depth_two_hit",
+              "to": "depth"
+            },
+            {
+              "request_index": 6700,
+              "from": "depth",
+              "to": "depth_two_hit"
+            },
+            {
+              "request_index": 6800,
+              "from": "depth_two_hit",
+              "to": "depth"
+            }
+          ],
+          "selection_history": [
+            {
+              "after_request": 99,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 815139867.0,
+                "two_hit": 819988643.0,
+                "depth": 815139867.0,
+                "depth_two_hit": 819988643.0
+              }
+            },
+            {
+              "after_request": 199,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 586861723.0,
+                "two_hit": 643629811.0,
+                "depth": 586861723.0,
+                "depth_two_hit": 643629811.0
+              }
+            },
+            {
+              "after_request": 299,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 492375757.0,
+                "two_hit": 575278837.0,
+                "depth": 505718093.0,
+                "depth_two_hit": 575278837.0
+              }
+            },
+            {
+              "after_request": 399,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 560263520.0,
+                "two_hit": 612369392.0,
+                "depth": 570883616.0,
+                "depth_two_hit": 612369392.0
+              }
+            },
+            {
+              "after_request": 499,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 490256471.0,
+                "two_hit": 502941999.0,
+                "depth": 493382927.0,
+                "depth_two_hit": 502941999.0
+              }
+            },
+            {
+              "after_request": 599,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 527987256.0,
+                "two_hit": 578115216.0,
+                "depth": 539222912.0,
+                "depth_two_hit": 578115216.0
+              }
+            },
+            {
+              "after_request": 699,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 388298152.0,
+                "two_hit": 401482952.0,
+                "depth": 396008968.0,
+                "depth_two_hit": 401482952.0
+              }
+            },
+            {
+              "after_request": 799,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 1022041204.0,
+                "two_hit": 1047307332.0,
+                "depth": 1041138564.0,
+                "depth_two_hit": 1047307332.0
+              }
+            },
+            {
+              "after_request": 899,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 965869487.0,
+                "two_hit": 886224671.0,
+                "depth": 966049367.0,
+                "depth_two_hit": 886224671.0
+              }
+            },
+            {
+              "after_request": 999,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 548682814.0,
+                "two_hit": 568211750.0,
+                "depth": 555779830.0,
+                "depth_two_hit": 568211750.0
+              }
+            },
+            {
+              "after_request": 1099,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 1212632864.0,
+                "two_hit": 1204522760.0,
+                "depth": 1205033264.0,
+                "depth_two_hit": 1204522760.0
+              }
+            },
+            {
+              "after_request": 1199,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 696023172.0,
+                "two_hit": 601061972.0,
+                "depth": 696916788.0,
+                "depth_two_hit": 601374236.0
+              }
+            },
+            {
+              "after_request": 1299,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 1030065053.0,
+                "two_hit": 835358573.0,
+                "depth": 863984813.0,
+                "depth_two_hit": 835358573.0
+              }
+            },
+            {
+              "after_request": 1399,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 919926104.0,
+                "two_hit": 845508280.0,
+                "depth": 853580256.0,
+                "depth_two_hit": 845900944.0
+              }
+            },
+            {
+              "after_request": 1499,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 753368723.0,
+                "two_hit": 704711275.0,
+                "depth": 755703411.0,
+                "depth_two_hit": 708084835.0
+              }
+            },
+            {
+              "after_request": 1599,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 930101394.0,
+                "two_hit": 927804394.0,
+                "depth": 940522154.0,
+                "depth_two_hit": 927950602.0
+              }
+            },
+            {
+              "after_request": 1699,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 973011076.0,
+                "two_hit": 949084484.0,
+                "depth": 962531100.0,
+                "depth_two_hit": 949138124.0
+              }
+            },
+            {
+              "after_request": 1799,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 1187330747.0,
+                "two_hit": 1152031235.0,
+                "depth": 1180320435.0,
+                "depth_two_hit": 1080437755.0
+              }
+            },
+            {
+              "after_request": 1899,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 1094975449.0,
+                "two_hit": 1000136625.0,
+                "depth": 1017587457.0,
+                "depth_two_hit": 1000259145.0
+              }
+            },
+            {
+              "after_request": 1999,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 711084064.0,
+                "two_hit": 690618992.0,
+                "depth": 724706656.0,
+                "depth_two_hit": 690727176.0
+              }
+            },
+            {
+              "after_request": 2099,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 816720749.0,
+                "two_hit": 816226645.0,
+                "depth": 817044141.0,
+                "depth_two_hit": 816327917.0
+              }
+            },
+            {
+              "after_request": 2199,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 986643874.0,
+                "two_hit": 974865434.0,
+                "depth": 990485514.0,
+                "depth_two_hit": 974909858.0
+              }
+            },
+            {
+              "after_request": 2299,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 799386843.0,
+                "two_hit": 762550579.0,
+                "depth": 807028259.0,
+                "depth_two_hit": 654163627.0
+              }
+            },
+            {
+              "after_request": 2399,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 764241831.0,
+                "two_hit": 752169407.0,
+                "depth": 780082815.0,
+                "depth_two_hit": 755549111.0
+              }
+            },
+            {
+              "after_request": 2499,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 760403693.0,
+                "two_hit": 652243493.0,
+                "depth": 778361949.0,
+                "depth_two_hit": 653605549.0
+              }
+            },
+            {
+              "after_request": 2599,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 243594306.0,
+                "two_hit": 256475930.0,
+                "depth": 243594306.0,
+                "depth_two_hit": 256475930.0
+              }
+            },
+            {
+              "after_request": 2699,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 154945745.0,
+                "two_hit": 164638537.0,
+                "depth": 154945745.0,
+                "depth_two_hit": 164638537.0
+              }
+            },
+            {
+              "after_request": 2799,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 96087681.0,
+                "two_hit": 128475641.0,
+                "depth": 96087681.0,
+                "depth_two_hit": 128475641.0
+              }
+            },
+            {
+              "after_request": 2899,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 115378630.0,
+                "two_hit": 125862102.0,
+                "depth": 115378630.0,
+                "depth_two_hit": 125862102.0
+              }
+            },
+            {
+              "after_request": 2999,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 170502269.0,
+                "two_hit": 183596453.0,
+                "depth": 170701229.0,
+                "depth_two_hit": 183596453.0
+              }
+            },
+            {
+              "after_request": 3099,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 127096601.0,
+                "two_hit": 144011425.0,
+                "depth": 127096601.0,
+                "depth_two_hit": 144011425.0
+              }
+            },
+            {
+              "after_request": 3199,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 130310177.0,
+                "two_hit": 142661889.0,
+                "depth": 132281417.0,
+                "depth_two_hit": 142661889.0
+              }
+            },
+            {
+              "after_request": 3299,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 175139314.0,
+                "two_hit": 176169202.0,
+                "depth": 175436338.0,
+                "depth_two_hit": 176169202.0
+              }
+            },
+            {
+              "after_request": 3399,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 137741060.0,
+                "two_hit": 140348076.0,
+                "depth": 137741060.0,
+                "depth_two_hit": 140348076.0
+              }
+            },
+            {
+              "after_request": 3499,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 166083852.0,
+                "two_hit": 164796052.0,
+                "depth": 166083852.0,
+                "depth_two_hit": 164796052.0
+              }
+            },
+            {
+              "after_request": 3599,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 159421733.0,
+                "two_hit": 160338541.0,
+                "depth": 160133573.0,
+                "depth_two_hit": 160338541.0
+              }
+            },
+            {
+              "after_request": 3699,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 134523627.0,
+                "two_hit": 136885739.0,
+                "depth": 134523627.0,
+                "depth_two_hit": 136885739.0
+              }
+            },
+            {
+              "after_request": 3799,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 178143066.0,
+                "two_hit": 174859434.0,
+                "depth": 178143066.0,
+                "depth_two_hit": 174859434.0
+              }
+            },
+            {
+              "after_request": 3899,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 110305574.0,
+                "two_hit": 111705894.0,
+                "depth": 110305574.0,
+                "depth_two_hit": 111705894.0
+              }
+            },
+            {
+              "after_request": 3999,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 124097038.0,
+                "two_hit": 124003310.0,
+                "depth": 124097038.0,
+                "depth_two_hit": 124003310.0
+              }
+            },
+            {
+              "after_request": 4099,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 122217216.0,
+                "two_hit": 122001104.0,
+                "depth": 122217216.0,
+                "depth_two_hit": 122001104.0
+              }
+            },
+            {
+              "after_request": 4199,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 171216631.0,
+                "two_hit": 191734551.0,
+                "depth": 172005287.0,
+                "depth_two_hit": 191734551.0
+              }
+            },
+            {
+              "after_request": 4299,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 104826383.0,
+                "two_hit": 99295847.0,
+                "depth": 95402159.0,
+                "depth_two_hit": 99295847.0
+              }
+            },
+            {
+              "after_request": 4399,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 163299716.0,
+                "two_hit": 163779892.0,
+                "depth": 161697332.0,
+                "depth_two_hit": 163779892.0
+              }
+            },
+            {
+              "after_request": 4499,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 86770308.0,
+                "two_hit": 86352796.0,
+                "depth": 86770308.0,
+                "depth_two_hit": 86352796.0
+              }
+            },
+            {
+              "after_request": 4599,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 132114532.0,
+                "two_hit": 112655164.0,
+                "depth": 131929532.0,
+                "depth_two_hit": 112655164.0
+              }
+            },
+            {
+              "after_request": 4699,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 70938934.0,
+                "two_hit": 71100638.0,
+                "depth": 70938934.0,
+                "depth_two_hit": 71100638.0
+              }
+            },
+            {
+              "after_request": 4799,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 101776531.0,
+                "two_hit": 90847123.0,
+                "depth": 101723403.0,
+                "depth_two_hit": 90847123.0
+              }
+            },
+            {
+              "after_request": 4899,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 85473099.0,
+                "two_hit": 85115115.0,
+                "depth": 85473099.0,
+                "depth_two_hit": 85115115.0
+              }
+            },
+            {
+              "after_request": 4999,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 389792892.0,
+                "two_hit": 387749492.0,
+                "depth": 390778068.0,
+                "depth_two_hit": 387749492.0
+              }
+            },
+            {
+              "after_request": 5099,
+              "selected": "lru",
+              "shadow_cost": {
+                "lru": 2337005048.0,
+                "two_hit": 2588055696.0,
+                "depth": 2337105808.0,
+                "depth_two_hit": 2588055696.0
+              }
+            },
+            {
+              "after_request": 5199,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 2633049031.0,
+                "two_hit": 2645909167.0,
+                "depth": 2408608871.0,
+                "depth_two_hit": 2645909167.0
+              }
+            },
+            {
+              "after_request": 5299,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 2913559243.0,
+                "two_hit": 2788982771.0,
+                "depth": 2604014067.0,
+                "depth_two_hit": 2788982771.0
+              }
+            },
+            {
+              "after_request": 5399,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 2148310170.0,
+                "two_hit": 2145105930.0,
+                "depth": 2191923050.0,
+                "depth_two_hit": 2145105930.0
+              }
+            },
+            {
+              "after_request": 5499,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 2487736702.0,
+                "two_hit": 2465004430.0,
+                "depth": 2284834398.0,
+                "depth_two_hit": 2465004430.0
+              }
+            },
+            {
+              "after_request": 5599,
+              "selected": "two_hit",
+              "shadow_cost": {
+                "lru": 2839964824.0,
+                "two_hit": 2482361800.0,
+                "depth": 2613795040.0,
+                "depth_two_hit": 2482394960.0
+              }
+            },
+            {
+              "after_request": 5699,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 2725844674.0,
+                "two_hit": 2583908314.0,
+                "depth": 2324442626.0,
+                "depth_two_hit": 2587358826.0
+              }
+            },
+            {
+              "after_request": 5799,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 2477592082.0,
+                "two_hit": 2451460130.0,
+                "depth": 2263385850.0,
+                "depth_two_hit": 2478533226.0
+              }
+            },
+            {
+              "after_request": 5899,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 2087320574.0,
+                "two_hit": 2027676526.0,
+                "depth": 1928259734.0,
+                "depth_two_hit": 1944455950.0
+              }
+            },
+            {
+              "after_request": 5999,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 2405144804.0,
+                "two_hit": 2578271364.0,
+                "depth": 2307868180.0,
+                "depth_two_hit": 2585769668.0
+              }
+            },
+            {
+              "after_request": 6099,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 2309925826.0,
+                "two_hit": 1820223458.0,
+                "depth": 1844616762.0,
+                "depth_two_hit": 1775201554.0
+              }
+            },
+            {
+              "after_request": 6199,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 2459473940.0,
+                "two_hit": 2285077116.0,
+                "depth": 2159403564.0,
+                "depth_two_hit": 2291196956.0
+              }
+            },
+            {
+              "after_request": 6299,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 1886524120.0,
+                "two_hit": 1670417416.0,
+                "depth": 1632209256.0,
+                "depth_two_hit": 1676559352.0
+              }
+            },
+            {
+              "after_request": 6399,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 1994583189.0,
+                "two_hit": 1922432693.0,
+                "depth": 1884996461.0,
+                "depth_two_hit": 1873599877.0
+              }
+            },
+            {
+              "after_request": 6499,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 1680096016.0,
+                "two_hit": 1686166832.0,
+                "depth": 1547865088.0,
+                "depth_two_hit": 1693947016.0
+              }
+            },
+            {
+              "after_request": 6599,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 2750891152.0,
+                "two_hit": 2605067216.0,
+                "depth": 2557734984.0,
+                "depth_two_hit": 2573759008.0
+              }
+            },
+            {
+              "after_request": 6699,
+              "selected": "depth_two_hit",
+              "shadow_cost": {
+                "lru": 2553230926.0,
+                "two_hit": 2340787582.0,
+                "depth": 2385253350.0,
+                "depth_two_hit": 2308782358.0
+              }
+            },
+            {
+              "after_request": 6799,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 2862278548.0,
+                "two_hit": 2930305348.0,
+                "depth": 2690358420.0,
+                "depth_two_hit": 2927562988.0
+              }
+            },
+            {
+              "after_request": 6899,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 2388190137.0,
+                "two_hit": 2429644329.0,
+                "depth": 1952776873.0,
+                "depth_two_hit": 2237173953.0
+              }
+            },
+            {
+              "after_request": 6999,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 2480486681.0,
+                "two_hit": 2247812217.0,
+                "depth": 2188842577.0,
+                "depth_two_hit": 2200169945.0
+              }
+            },
+            {
+              "after_request": 7099,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 2008112821.0,
+                "two_hit": 2071446293.0,
+                "depth": 1945356525.0,
+                "depth_two_hit": 2043841613.0
+              }
+            },
+            {
+              "after_request": 7199,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 2600559513.0,
+                "two_hit": 2481390009.0,
+                "depth": 2440994393.0,
+                "depth_two_hit": 2425268057.0
+              }
+            },
+            {
+              "after_request": 7299,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 3223045583.0,
+                "two_hit": 3202915847.0,
+                "depth": 3093985943.0,
+                "depth_two_hit": 3179163439.0
+              }
+            },
+            {
+              "after_request": 7399,
+              "selected": "depth",
+              "shadow_cost": {
+                "lru": 3034903356.0,
+                "two_hit": 2930217100.0,
+                "depth": 2602348804.0,
+                "depth_two_hit": 2712799796.0
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

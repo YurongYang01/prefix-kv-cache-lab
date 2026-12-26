@@ -8,6 +8,12 @@ This repository makes those trade-offs measurable using an actual pretrained cau
 
 ![Measured latency, speedup, cache footprint, and amortization](benchmark.png)
 
+## Trace-driven study: adaptive admission and eviction
+
+This follow-up studies a different question: does one policy remain best as the traffic mix changes? We replayed 7,500 public Qwen-Bailian input request records (consumer chat, business API, coding) under 3 cache budgets. A metadata-only shadow controller switches between four fixed policies without copying the counterfactual shadow caches into the active cache. At 65,536 cached tokens on a constructed mixed stream, it avoided 24.61% of modeled prefill work versus 15.32% for LRU. However, the best fixed rule avoided 25.81%; adaptation does not yet justify extra complexity. This is trace-driven simulation, not measured GPU serving latency.
+
+[Full research study, algorithm, sensitivity analysis, tests and reproducibility →](TRACE_STUDY.md)
+
 ## Experimental findings
 
 Reference run: **2026-12-26**, HuggingFaceTB/SmolLM2-135M-Instruct (134.5M parameters), AMD EPYC 7763 CPU, four PyTorch threads, float32, Transformers 4.49.0. Every request appends exactly 64 new tokens to the shared prefix. Seven paired trials at each length, 28 pairs total.
