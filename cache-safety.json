@@ -1,0 +1,11 @@
+{
+  "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "prefix_tokens": 128,
+  "suffix_tokens": 64,
+  "different_prefix_token_count": 127,
+  "correct_prefix_max_logit_abs_error": 0.0,
+  "wrong_prefix_max_logit_abs_error": 5.248978614807129,
+  "top1_correct_prefix_matches": true,
+  "top1_wrong_prefix_matches": true
+}
